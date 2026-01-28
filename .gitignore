@@ -1,0 +1,18 @@
+# .gitignore 内容示例
+# VS编辑器本地配置
+.vs/
+# Python编译缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+# 工具运行生成的记录文件（本地数据）
+shortcut_sync_record.json
+# 虚拟环境（如果有）
+venv/
+env/
+# 临时文件/日志
+*.log
+*.tmp
+# Windows快捷方式文件（避免误传生成的lnk）
+*.lnk
