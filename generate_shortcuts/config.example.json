@@ -1,0 +1,11 @@
+{
+  "source_dir": "E:\\美图\\鸣潮\\官图和二创",
+  "shortcut_dir": "E:\\美图\\鸣潮\\官图和二创(浏览专用)",
+  "supported_exts": ".jpg,.jpeg,.png,.webp",
+  "exclude_folders": [
+    "E:\\美图\\鸣潮\\官图和二创\\临时文件",
+    "E:\\美图\\鸣潮\\官图和二创\\.backup"
+  ],
+  "theme": "dark",
+  "color_theme": "purple"
+}

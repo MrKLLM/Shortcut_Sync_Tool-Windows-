@@ -1,18 +1,52 @@
-# .gitignore 内容示例
-# VS编辑器本地配置
-.vs/
-# Python编译缓存
+# === Python 基础过滤 ===
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-# 工具运行生成的记录文件（本地数据）
-shortcut_sync_record.json
-# 虚拟环境（如果有）
-venv/
+*.db
+*.sqlite
+.Python
 env/
-# 临时文件/日志
-*.log
-*.tmp
-# Windows快捷方式文件（避免误传生成的lnk）
+venv/
+.venv/
+.conda/
+pip-log.txt
+pip-delete-this-directory.txt
+.toast
+.buildpath
+.target
+.settings/
+
+# === Conda 虚拟环境过滤 (非常重要) ===
+# 过滤掉可能存在于项目目录下的 Conda 环境文件夹
+.conda/
+conda-env/
+# 如果你习惯把环境装在名为 'env' 或 'venv' 的目录下
+/env/
+/venv/
+
+# === VS Code 及其它编辑器配置 ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# === Windows 系统冗余文件 ===
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
 *.lnk
+
+# === 本项目特有的数据文件 ===
+# 运行生成的记录文件，不建议上传到 GitHub，因为那是用户本地的路径记录
+shortcut_sync_record.json
+# 用户配置文件（存储本地路径和个性化设置）
+config.json
+# 各种运行日志
+*.log
+
+# === 忽略 GitHub 产生的临时文件 ===
+.DS_Store
+.history/

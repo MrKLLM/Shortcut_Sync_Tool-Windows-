@@ -2,6 +2,37 @@
 
 # Shortcut Sync Tool (Windows)
 
+<div align="center">
+
+✨ **Fresh Anime-Inspired UI with Soft Pastels!** ✨  
+*Upgraded to CustomTkinter with async processing & elegant design*  
+*Soft Purple • Cherry Pink • Mint Green*
+
+[中文说明](CHANGELOG_RAINBOW.md) | [English Guide](#features)
+
+</div>
+
+---
+
+## 🎨 What's New in v2.0?
+
+The GUI version has been completely redesigned with **fresh anime-inspired aesthetics** and **powerful new features**:
+
+- 🎈 **Soft Pastel Color Scheme** - Elegant purple, cherry pink, and mint green palette
+- ⚡ **Async Processing** - Non-blocking UI with real-time progress tracking
+- 🎯 **Advanced Controls** - Cancel button, folder exclusion rules, config persistence
+- 📋 **Export Features** - Generate CSV/TXT reports of your shortcuts
+- 💾 **Smart Configuration** - Auto-save your preferences for next time
+- 🎨 **Enhanced Feedback** - Clean logs with gentle color coding (mint green✅ pink⚠️ purple❌)
+
+**Get Started:**
+```bash
+pip install -r generate_shortcuts/requirements.txt
+python generate_shortcuts/generate_shortcuts_GUI.py  # Fresh anime-inspired version!
+```
+
+---
+
 A lightweight tool for batch creating Windows shortcuts. It only generates shortcuts for newly added files (automatically skips already processed files, no duplicate creation, no pop-up overwrite prompts). Ideal for centrally managing shortcuts of scattered files (e.g., images, documents) for unified browsing.
 
 ## Development Motivation
@@ -25,27 +56,42 @@ The tool is developed based on Python (Python 3.8+ is recommended):
 - **Download Link**: [Python Official Download](https://www.python.org/downloads/)
 - **Installation Note**: Check "Add Python to PATH" (otherwise Python cannot be called in the command line)
 
-### 2. Install pywin32 Library
+### 2. Install Required Libraries
 
 This library is used to call Windows system APIs to create shortcuts. Open Command Prompt/Terminal and run:
 
 ```bash
-pip install pywin32
+pip install -r generate_shortcuts/requirements.txt
+```
+
+Or manually install:
+```bash
+pip install pywin32>=306
+pip install customtkinter>=5.2  # For GUI version
 ```
 
 ## Usage
 
-### Method 1: GUI Version (Recommended, Easier to Operate)
+### Method 1: GUI Version (Recommended, Easier to Operate) ✨
+
+**Fresh anime-inspired design with elegant pastel colors!**  
+*Soft Purple • Cherry Pink • Mint Green*
 
 1. **Download** the project files and locate `generate_shortcuts_GUI.py`
-2. **Double-click** to run the file (or Right-click the the file, select **Open with**, then choose Python.) (or execute `python generate_shortcuts_GUI.py` in the command line)
+2. **Double-click** to run the file (or execute `python generate_shortcuts_GUI.py` in the command line)
 3. **Interface Configuration**:
    - **Source Directory**: Select the root directory of the original files (supports subfolder traversal)
    - **Shortcut Directory**: Select the directory for centralized storage of shortcuts (the tool will create this directory automatically)
    - **Supported File Types**: Enter the file extensions to process (separated by commas, e.g., `.jpg,.png,.webp`)
-4. Click **"Start Sync Shortcuts"** and wait for the log output to complete
+   - **Exclude Folders** *(New!)*: Add folders to skip during processing
+4. Click **"🚀 开始生成"** and watch the progress bar and color-coded logs
+5. **Advanced options**: Save config, export list, open directory
+
+👉 **[Full GUI Documentation](generate_shortcuts/CHANGELOG_RAINBOW.md)**
 
 ### Method 2: Command-Line Version
+
+The original CLI version remains unchanged:
 
 1. Open `generate_shortcuts_original.py` and modify the parameters in the "Custom Configuration" section:
 
@@ -70,8 +116,33 @@ python generate_shortcuts_original.py
 | **Shortcut Directory**   | Directory for centralized storage of shortcuts (automatically created if not exists)                                   |
 | **Supported File Types** | Only process files with specified extensions (lowercase); default supports `.jpg`/`.jpeg`/`.png`/`.bmp`/`.webp`/`.gif` |
 
+## Advanced Features (GUI v2.0+)
+
+| Feature | Description |
+|---------|-------------|
+| **🔄 Exclude Folders** | Skip specific subfolders during scanning |
+| **💾 Save Configuration** | Automatically remember your settings for next run |
+| **📊 Progress Bar** | Real-time display of processing progress |
+| **⏹️ Cancel Button** | Stop processing at any time |
+| **📋 Export List** | Generate CSV/TXT reports of created shortcuts |
+| **📂 Open Directory** | Quick access to shortcut storage folder |
+| **🎨 Color-Coded Logs** | Mint Green✅ / Cherry Pink⚠️ / Deep Purple❌ |
+
+## 🎨 Fresh Anime-Inspired Color Palette
+
+The GUI features a soft, gentle color scheme perfect for extended use:
+
+| Color | Hex Code | Usage | Description |
+|-------|----------|-------|-------------|
+| **Soft Purple** | `#E0B0FF` | Primary | Titles, buttons, highlight labels |
+| **Cherry Pink** | `#FFB6D9` | Accent | Warnings, delete actions, special buttons |
+| **Mint Green** | `#B8E6D5` | Secondary | Shortcut directory, progress info |
+| **Deep Purple** | `#2D2D44` | Text | Main content text |
+| **Light Purple** | `#F5F0FF` | Background | Soft background in light mode |
+
 ## Notes
 
 - ✅ **Only supports Windows** (relies on Windows API, not compatible with macOS/Linux)
 - ✅ **Avoid special characters** (e.g., full-width Chinese symbols, emoji) in the path of source/shortcut directories
 - ⚠️ **Do not manually delete** `shortcut_sync_record.json` (stored in the shortcut directory) — deletion will cause duplicate shortcut creation
+- 💡 **GUI Configuration**: User preferences are saved to `config.json` (not tracked in Git for privacy)
