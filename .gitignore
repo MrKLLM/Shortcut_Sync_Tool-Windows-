@@ -39,6 +39,15 @@ desktop.ini
 $RECYCLE.BIN/
 *.lnk
 
+# === PyInstaller 打包输出文件 ===
+# PyInstaller 生成的 .exe 可执行文件应该通过 GitHub Releases 分发
+dist/
+build/
+*.spec
+*.exe
+# PyInstaller 缓存
+__pycache__/
+
 # === 本项目特有的数据文件 ===
 # 运行生成的记录文件，不建议上传到 GitHub，因为那是用户本地的路径记录
 shortcut_sync_record.json

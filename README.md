@@ -25,6 +25,66 @@ The GUI version has been completely redesigned with **fresh anime-inspired aesth
 - 💾 **Smart Configuration** - Auto-save your preferences for next time
 - 🎨 **Enhanced Feedback** - Clean logs with gentle color coding (mint green✅ pink⚠️ purple❌)
 
+---
+
+## 📥 Download & Installation
+
+### 🎯 Method 1: Run .exe Directly (Recommended! No Installation Required) ✨
+
+The simplest way — **no need to install Python or any dependencies!**
+
+1. **Download the Executable**  
+   Find `QuickShortcutGenerator.exe` in the project root, or [click here to download](QuickShortcutGenerator.exe)
+
+2. **Double-Click to Run**  
+   Simply double-click `QuickShortcutGenerator.exe` to launch the application
+
+3. **First Use**  
+   - Program automatically generates `config.json` configuration file
+   - Fill in the parameters and start using
+   - **No dependencies needed!**
+
+---
+
+### 🛠️ Method 2: Run from Source Code (Requires Python Environment)
+
+If you want to run from source code or make modifications:
+
+1. **Install Python** (Python 3.9+ recommended)  
+   - Download: [Python Official Website](https://www.python.org/downloads/)
+   - ⚠️ **Important**: Check "Add Python to PATH" during installation
+
+2. **Install Dependencies**
+   ```bash
+   cd generate_shortcuts
+   pip install -r requirements.txt
+   ```
+
+3. **Run the Application**
+   ```bash
+   python generate_shortcuts_GUI.py  # Fresh anime-inspired version!
+   ```
+
+---
+
+## ⚡ Quick Start
+
+### Using the .exe Executable (Fastest)
+
+```
+1. Double-click QuickShortcutGenerator.exe
+2. Enter source directory and shortcut directory
+3. Click "🚀 开始生成" (Start)
+```
+
+### Running from Source Code
+
+```bash
+python generate_shortcuts/generate_shortcuts_GUI.py
+```
+
+---
+
 **Get Started:**
 ```bash
 pip install -r generate_shortcuts/requirements.txt
@@ -146,3 +206,58 @@ The GUI features a soft, gentle color scheme perfect for extended use:
 - ✅ **Avoid special characters** (e.g., full-width Chinese symbols, emoji) in the path of source/shortcut directories
 - ⚠️ **Do not manually delete** `shortcut_sync_record.json` (stored in the shortcut directory) — deletion will cause duplicate shortcut creation
 - 💡 **GUI Configuration**: User preferences are saved to `config.json` (not tracked in Git for privacy)
+
+---
+
+## 📋 Changelog
+
+### v2.0.0 - Rainbow Dream Edition (Now Available as .exe!)
+
+#### 🎉 Complete Redesign
+- ✨ CustomTkinter framework + dark theme
+- 🌈 Fresh anime-inspired palette (Soft Purple, Cherry Pink, Mint Green)
+- 💫 Rounded buttons, shadow effects, friendly UI design
+
+#### 🚀 Core Features Enhanced
+- **Async Processing** - Non-blocking UI with real-time updates
+- **Progress Bar** - Shows processed files / total files count
+- **Task Control** - Cancel ongoing sync at any time
+- **Config Persistence** - Auto-save settings for next use
+- **Exclusion Rules** - Skip specific folders during processing
+
+#### 📋 Advanced Functions
+- **Export Reports** - Generate CSV/TXT lists of shortcuts
+- **Quick Access** - Open shortcut directory with one click
+- **Smart Tracking** - Automatically detect new files, avoid duplicates
+- **Error Handling** - Detailed messages for permissions, missing files, etc.
+- **Color-Coded Logs** - Mint Green✅ / Cherry Pink⚠️ / Deep Purple❌
+
+#### 📦 New Additions
+- **🎯 Executable File** - No Python needed, double-click to run!
+- Pillow image processing library support
+
+---
+
+### v1.0.1 - Original Version (Still Available)
+
+- Command-line version updates
+- Backward compatibility maintained
+
+---
+
+## 📌 Version Information
+
+| Item | Description |
+|------|-------------|
+| **GUI Version** | Rainbow Dream Edition v2.0.0 |
+| **Original Version** | Command-line v1.0.1 |
+| **Supported OS** | Windows only (requires COM API) |
+| **Executable** | QuickShortcutGenerator.exe (v2.0.0) |
+
+---
+
+## 🤝 Feedback & Support
+
+Found a bug or have a suggestion? Feel free to open an issue or contact us.
+
+**💝 Thank you for using! Enjoy creating your shortcuts! ✨**
