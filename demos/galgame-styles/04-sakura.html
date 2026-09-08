@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>风格 04 · 和风樱吹雪 × 《樱之诗》</title>
+<style>
+  /* ============ 风格04：和风留白，宣纸底 + 竖排文字 + 樱吹雪（鼠标拂过花散开） ============ */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#f6f1e7; color:#3c352c; overflow-x:hidden;
+    font-family:"Yu Mincho","Microsoft YaHei UI",serif;
+  }
+  /* 宣纸纹理与墨晕 */
+  body::before { content:''; position:fixed; inset:0; z-index:-2;
+    background:
+      radial-gradient(closest-side at 85% 10%, rgba(240,170,190,.18), transparent 65%),
+      radial-gradient(closest-side at 8% 90%, rgba(180,200,160,.16), transparent 65%),
+      repeating-linear-gradient(0deg, rgba(120,90,50,.022) 0 1px, transparent 1px 4px);
+  }
+  /* 右侧一道朱红圆日 */
+  .sunmark { position:fixed; right:9%; top:12%; width:120px; height:120px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #e8607a, #c73e52); opacity:.9; z-index:-1;
+    box-shadow:0 12px 40px rgba(199,62,82,.35); }
+  canvas#fx { position:fixed; inset:0; z-index:1; pointer-events:none; }
+  .wrap { position:relative; z-index:2; max-width:1080px; margin:0 auto; padding:0 32px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:28px 0; }
+  .brand { font-weight:700; letter-spacing:6px; font-size:18px; }
+  .brand::after { content:'SAKURA NO UTA'; display:block; font-size:10px; letter-spacing:4px; color:#a89a80; }
+  nav a { color:#7a6f5c; text-decoration:none; font-size:13px; margin-left:26px; letter-spacing:2px; transition:.2s; }
+  nav a:hover { color:#c73e52; }
+  .hero { min-height:76vh; display:flex; align-items:center; gap:40px; }
+  /* 竖排副标题 */
+  .tate {
+    writing-mode:vertical-rl; font-size:15px; letter-spacing:10px; color:#8a7d64;
+    border-right:1px solid #d8ccb2; padding-right:18px; height:340px;
+  }
+  .hero-main { flex:1; }
+  .kicker { color:#c73e52; letter-spacing:5px; font-size:13px; margin-bottom:18px; }
+  h1 { font-size:clamp(52px,8vw,110px); line-height:1.05; letter-spacing:10px; font-weight:600; }
+  h1 small { display:block; font-size:16px; letter-spacing:6px; color:#8a7d64; margin-top:18px; font-weight:400; }
+  .sub { color:#6f6552; margin:26px 0 34px; max-width:540px; line-height:2.2; font-size:15px; }
+  .btns { display:flex; gap:14px; }
+  .btn {
+    padding:13px 34px; border-radius:2px; font-size:14px; cursor:pointer; text-decoration:none;
+    background:#3c352c; color:#f6f1e7; letter-spacing:4px; border:1px solid #3c352c; transition:.25s;
+  }
+  .btn:hover { background:#c73e52; border-color:#c73e52; box-shadow:0 10px 30px rgba(199,62,82,.35); }
+  .btn.ghost { background:transparent; color:#3c352c; }
+  .btn.ghost:hover { background:transparent; color:#c73e52; border-color:#c73e52; box-shadow:none; }
+  .tags { margin-top:44px; display:flex; gap:10px; }
+  .tag { font-size:12px; color:#7a6f5c; border:1px solid #cfc3a6; padding:5px 14px; border-radius:2px; letter-spacing:2px; }
+  section { padding:64px 0; }
+  h2 { font-size:24px; margin-bottom:36px; letter-spacing:8px; }
+  h2::after { content:''; display:block; width:56px; height:3px; background:#c73e52; margin-top:12px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+  .card {
+    background:rgba(255,252,245,.75); border:1px solid #e2d8bf; border-radius:4px;
+    padding:30px 26px; transition:.3s; position:relative;
+  }
+  .card::after { content:''; position:absolute; right:14px; top:14px; width:34px; height:34px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #f4b8c4, #e8607a); opacity:0; transition:.3s; }
+  .card:hover { transform:translateY(-5px); box-shadow:0 18px 44px rgba(120,90,50,.18); border-color:#e8607a; }
+  .card:hover::after { opacity:.85; }
+  .card b { font-size:18px; letter-spacing:3px; }
+  .card em { display:block; font-style:normal; color:#a89a80; font-size:12px; margin:6px 0 14px; letter-spacing:2px; }
+  .card p { font-size:13px; color:#6f6552; line-height:2.1; }
+  footer { padding:46px 0 60px; text-align:center; color:#a89a80; font-size:12px; letter-spacing:6px; }
+</style>
+</head>
+<body>
+<div class="sunmark"></div>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <nav>
+    <div class="brand">櫻ノ詩</div>
+    <div><a href="#">序章</a><a href="#">人物</a><a href="#">美術</a><a href="#">購入</a></div>
+  </nav>
+  <div class="hero">
+    <div class="tate">天才とは、努力する凡才にこの上なく寛容だ</div>
+    <div class="hero-main">
+      <div class="kicker">枕 · 2015 · 全五章</div>
+      <h1>樱之诗<small>櫻ノ詩〜卒業と、そして新たな幕開け〜</small></h1>
+      <p class="sub">草薙建，以天才画家之名的少年，在父亲去世后回到阔别多年的弓张市，站上母校讲台成为美术教师。围绕"何为美、何为艺术、何为幸福"的追问，才器的群像，就此展开。</p>
+      <div class="btns"><a class="btn" href="#">▶ 阅读序章</a><a class="btn ghost" href="#">作品网站</a></div>
+      <div class="tags"><span class="tag">美术</span><span class="tag">哲学</span><span class="tag">群像</span><span class="tag">长篇</span></div>
+    </div>
+  </div>
+  <section>
+    <h2>弓张市的人们</h2>
+    <div class="cards">
+      <div class="card"><b>夏目 圭</b><em>なつめ けい</em><p>主人公夏目建的妹妹。画才惊人，性格却我行我素，是全作"天才"命题最重要的回答者之一。</p></div>
+      <div class="card"><b>奥泽 界</b><em>おくざわ かい</em><p>沉睡在美术部仓库的"睡美人"。安静的少女，把所有想说的话都留在了画布上。</p></div>
+      <div class="card"><b>鸟谷 真琴</b><em>とりたに まこと</em><p>昔日的同窗。毒舌与温柔并存，是草薙建在现实一侧最踏实的锚点。</p></div>
+    </div>
+  </section>
+  <footer>— 樱吹雪、拭目以待 —</footer>
+</div>
+<script>
+/* 樱吹雪：花瓣随风飘落，鼠标拂过时被吹散，之后继续各自飘零（粒子散开-聚合的柔化版本） */
+const cvs = document.getElementById('fx'), ctx = cvs.getContext('2d');
+const mouse = { x:-9e3, y:-9e3 };
+let W, H, petals = [];
+const COLORS = ['#f6b8c6','#f19cae','#fadce2','#ee8aa2'];
+function makePetal(spawnTop){
+  return {
+    x: Math.random()*W, y: spawnTop ? -20 : Math.random()*H,
+    s: 4 + Math.random()*5,               // 花瓣尺寸
+    vx: .3 + Math.random()*.9,            // 向右漂的基本风
+    vy: .5 + Math.random()*1.1,           // 下落
+    rot: Math.random()*Math.PI*2,
+    vr: (Math.random()-.5)*.06,           // 旋转
+    sw: Math.random()*Math.PI*2,          // 左右摇摆相位
+    c: COLORS[(Math.random()*COLORS.length)|0],
+    o: .55 + Math.random()*.45,
+  };
+}
+function resize(){ W = cvs.width = innerWidth; H = cvs.height = innerHeight;
+  petals = Array.from({length: Math.min(90, W*H/16000|0)}, () => makePetal(false)); }
+addEventListener('resize', resize);
+addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
+resize();
+(function tick(){
+  ctx.clearRect(0,0,W,H);
+  for (let i = 0; i < petals.length; i++){
+    const p = petals[i];
+    // 鼠标如一阵风：近处花瓣被推开
+    const dx = p.x-mouse.x, dy = p.y-mouse.y, d2 = dx*dx+dy*dy, R = 120;
+    if (d2 < R*R){ const d = Math.sqrt(d2)||1, f = (R-d)/R*7;
+      p.x += dx/d*f; p.y += dy/d*f; p.rot += f*.03; }
+    p.sw += .02;
+    p.x += p.vx + Math.sin(p.sw)*.8;
+    p.y += p.vy;
+    p.rot += p.vr;
+    if (p.y > H+24 || p.x > W+24){ petals[i] = makePetal(true); continue; }
+    ctx.save();
+    ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    ctx.globalAlpha = p.o;
+    ctx.fillStyle = p.c;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, p.s, p.s*.55, 0, 0, 7);
+    ctx.fill();
+    ctx.restore();
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

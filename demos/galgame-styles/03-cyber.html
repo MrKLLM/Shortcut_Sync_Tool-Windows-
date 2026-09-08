@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>风格 03 · 赛博朋克 × 《STEINS;GATE》</title>
+<style>
+  /* ============ 风格03：赛博朋克霓虹，Glitch 标题 + 扫描线 + 粒子散开聚合 ============ */
+  :root { --neon:#00f0ff; --pink:#ff2e88; --violet:#8b5cff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#07020f; color:#d9e6ff; overflow-x:hidden; font-family:"Microsoft YaHei UI","Segoe UI",sans-serif; }
+  /* 城市光晕底 */
+  body::before { content:''; position:fixed; inset:0; z-index:-3;
+    background:
+      radial-gradient(closest-side at 15% 80%, rgba(255,46,136,.16), transparent 70%),
+      radial-gradient(closest-side at 85% 25%, rgba(0,240,255,.12), transparent 70%),
+      radial-gradient(closest-side at 50% 110%, rgba(139,92,255,.2), transparent 75%);
+  }
+  /* 扫描线 + 暗角 */
+  body::after { content:''; position:fixed; inset:0; z-index:60; pointer-events:none;
+    background:repeating-linear-gradient(180deg, rgba(255,255,255,.028) 0 1px, transparent 1px 3px);
+    mix-blend-mode:overlay;
+  }
+  canvas#fx { position:fixed; inset:0; z-index:-1; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 32px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:26px 0; }
+  .brand { font-weight:800; letter-spacing:2px; color:var(--neon); text-shadow:0 0 14px rgba(0,240,255,.8); }
+  nav a { color:#7f8cb8; text-decoration:none; font-size:13px; margin-left:24px; transition:.15s; }
+  nav a:hover { color:var(--neon); text-shadow:0 0 10px var(--neon); }
+  .hero { min-height:78vh; display:flex; flex-direction:column; justify-content:center; }
+  .kicker { color:var(--pink); letter-spacing:5px; font-size:13px; margin-bottom:18px; text-shadow:0 0 12px rgba(255,46,136,.8); }
+  /* Glitch 大标题 */
+  .glitch { position:relative; font-size:clamp(46px,7.4vw,92px); line-height:1.04; letter-spacing:3px; color:#eafcff; text-shadow:0 0 26px rgba(0,240,255,.4); }
+  .glitch::before, .glitch::after { content:attr(data-t); position:absolute; inset:0; }
+  .glitch::before { color:var(--pink); clip-path:inset(12% 0 58% 0); animation:gl1 2.6s infinite steps(1); }
+  .glitch::after  { color:var(--neon); clip-path:inset(62% 0 8% 0); animation:gl2 3.1s infinite steps(1); }
+  @keyframes gl1 { 0%,88%,100%{transform:none;opacity:.85} 90%{transform:translate(-7px,2px)} 93%{transform:translate(5px,-2px)} 96%{transform:translate(-3px,0)} }
+  @keyframes gl2 { 0%,85%,100%{transform:none;opacity:.85} 87%{transform:translate(7px,-2px)} 91%{transform:translate(-6px,3px)} 95%{transform:translate(3px,1px)} }
+  .sub { color:#8fa0c8; margin:24px 0 34px; max-width:580px; line-height:2.05; font-size:15px; }
+  .sub b { color:var(--neon); font-weight:600; }
+  .btns { display:flex; gap:14px; }
+  .btn {
+    padding:13px 30px; border-radius:6px; font-size:14px; cursor:pointer; text-decoration:none;
+    color:#02131a; font-weight:800; letter-spacing:1px; border:none;
+    background:linear-gradient(120deg,var(--neon),#00c8ff);
+    box-shadow:0 0 24px rgba(0,240,255,.5); transition:.2s;
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 0 40px rgba(0,240,255,.85); }
+  .btn.ghost { background:transparent; color:var(--pink); border:1px solid rgba(255,46,136,.6); box-shadow:0 0 18px rgba(255,46,136,.25); font-weight:600; }
+  .btn.ghost:hover { box-shadow:0 0 34px rgba(255,46,136,.6); }
+  .tags { margin-top:44px; display:flex; gap:10px; flex-wrap:wrap; }
+  .tag { font-size:12px; color:var(--neon); border:1px solid rgba(0,240,255,.4); padding:5px 14px; border-radius:4px; text-shadow:0 0 8px rgba(0,240,255,.6); }
+  section { padding:64px 0; }
+  h2 { font-size:24px; margin-bottom:32px; letter-spacing:4px; color:#eafcff; }
+  h2 span { color:var(--pink); text-shadow:0 0 14px rgba(255,46,136,.8); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card {
+    position:relative; background:rgba(10,6,26,.72); border:1px solid rgba(0,240,255,.22);
+    border-radius:10px; padding:26px; transition:.25s; overflow:hidden;
+  }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--neon),var(--pink)); opacity:0; transition:.25s; }
+  .card:hover { transform:translateY(-6px); border-color:rgba(0,240,255,.6); box-shadow:0 0 30px rgba(0,240,255,.16); }
+  .card:hover::before { opacity:1; }
+  .avatar { width:64px; height:64px; border-radius:8px; margin-bottom:16px; display:grid; place-items:center; font-size:26px; background:linear-gradient(135deg,rgba(0,240,255,.2),rgba(255,46,136,.2)); border:1px solid rgba(0,240,255,.35); }
+  .card b { font-size:17px; color:#eafcff; }
+  .card em { display:block; font-style:normal; color:#6d7ba6; font-size:12px; margin:4px 0 12px; }
+  .card p { font-size:13px; color:#8fa0c8; line-height:1.9; }
+  footer { padding:44px 0 60px; text-align:center; color:#57648e; font-size:12px; letter-spacing:3px; }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <nav>
+    <div class="brand">LAB MEM №004</div>
+    <div><a href="#">世界线</a><a href="#">实验成员</a><a href="#">D-Mail</a><a href="#">IBN5100</a></div>
+  </nav>
+  <div class="hero">
+    <div class="kicker">5PB × MAGES · SCI-ADV 系列第 2 作</div>
+    <h1 class="glitch" data-t="STEINS;GATE">STEINS;GATE</h1>
+    <p class="sub">自称狂气科学者的冈部伦太郎，在"周末的家电量贩店"里用微波炉与手机，偶然发明了能把记忆发往过去的 <b>D-Mail</b>。每一次发送，世界线都在无声偏移——直到那条无论如何都想抹去的，未来的，既定命运。</p>
+    <div class="btns">
+      <a class="btn" href="#">▶ EL PSY KONGROO</a>
+      <a class="btn ghost" href="#">世界线变动率探测仪</a>
+    </div>
+    <div class="tags"><span class="tag">科幻悬疑</span><span class="tag">时间跳跃</span><span class="tag">宿命论</span><span class="tag">30h+</span></div>
+  </div>
+  <section>
+    <h2>未来道具研究所 <span>成员</span></h2>
+    <div class="cards">
+      <div class="card"><div class="avatar">🥤</div><b>冈部伦太郎</b><em>CV：宫野真守 / Lab Mem 001</em><p>自称"凤凰院凶真"。中二病的表象下，是背负所有世界线记忆、独自与命运对赌的男人。</p></div>
+      <div class="card"><div class="avatar">🥄</div><b>牧濑红莉栖</b><em>CV：今井麻美 / Lab Mem 004</em><p>18 岁跳级进入东京大学的天才少女，"帮手"与"助手"之间的口角，是研究所每天的日常。</p></div>
+      <div class="card"><div class="avatar">🔫</div><b>椎名真由理</b><em>CV：花泽香菜 / Lab Mem 002</em><p>"真由理很开心哦——"。全系列最温柔的存在，也是冈部跨越无数世界线想要守护的奇迹。</p></div>
+    </div>
+  </section>
+  <footer>— El Psy Kongroo —</footer>
+</div>
+<script>
+/* 霓虹数据尘：组成同心"世界线"环，鼠标扰动时散开、随后重构聚合 */
+const cvs = document.getElementById('fx'), ctx = cvs.getContext('2d');
+const mouse = { x:-9e3, y:-9e3 };
+let W, H, parts = [];
+function build(){
+  parts = [];
+  const cx = W*0.5, cy = H*0.62;
+  for (let ring = 1; ring <= 6; ring++){
+    const rr = ring * Math.min(W,H) * 0.075;
+    const n = 26 + ring * 14;
+    for (let i = 0; i < n; i++){
+      const a = (i/n) * Math.PI*2 + ring*0.35;
+      parts.push({
+        hx: cx + Math.cos(a)*rr, hy: cy + Math.sin(a)*rr*0.42, // 压扁成透视环
+        x: Math.random()*W, y: Math.random()*H, vx:0, vy:0,
+        c: Math.random()<.5 ? '0,240,255' : '255,46,136',
+        r: .9 + Math.random()*1.3, tw: Math.random()*7,
+      });
+    }
+  }
+}
+function resize(){ W = cvs.width = innerWidth; H = cvs.height = innerHeight; build(); }
+addEventListener('resize', resize);
+addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
+resize();
+(function tick(t){
+  t = t/1000;
+  ctx.clearRect(0,0,W,H);
+  const R = 120;
+  for (const p of parts){
+    const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
+    if (d2 < R*R){ const d=Math.sqrt(d2)||1, f=(R-d)/R*4.6; p.vx+=dx/d*f; p.vy+=dy/d*f; }
+    p.vx += (p.hx-p.x)*0.02; p.vy += (p.hy-p.y)*0.02;
+    p.vx*=0.9; p.vy*=0.9;
+    p.x+=p.vx; p.y+=p.vy;
+    const tw = .4+.6*Math.abs(Math.sin(t*2+p.tw));
+    ctx.fillStyle = 'rgba('+p.c+','+tw+')';
+    ctx.shadowColor = 'rgba('+p.c+',.9)'; ctx.shadowBlur = 7;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+  requestAnimationFrame(tick);
+})(0);
+</script>
+</body>
+</html>

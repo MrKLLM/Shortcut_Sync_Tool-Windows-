@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>风格 08 · 合成波 × 《EVER17》</title>
+<style>
+  /* ============ 风格08：合成波 Synthwave，透视网格海 + 落日（鼠标在海面激起波纹） ============ */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0b0322; color:#dfe6ff; overflow-x:hidden; font-family:"Microsoft YaHei UI","Segoe UI",sans-serif; }
+  canvas#fx { position:fixed; inset:0; z-index:0; pointer-events:none; }
+  .wrap { position:relative; z-index:2; max-width:1060px; margin:0 auto; padding:0 32px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:26px 0; }
+  .brand { font-weight:800; letter-spacing:3px; color:#ff71ce; text-shadow:0 0 18px rgba(255,113,206,.8); }
+  nav a { color:#7f8cff; text-decoration:none; font-size:13px; margin-left:24px; transition:.15s; }
+  nav a:hover { color:#01cdfe; text-shadow:0 0 12px #01cdfe; }
+  .hero { min-height:76vh; display:flex; flex-direction:column; justify-content:center; }
+  .kicker { color:#01cdfe; letter-spacing:5px; font-size:13px; margin-bottom:18px; text-shadow:0 0 14px rgba(1,205,254,.9); }
+  h1 { font-size:clamp(48px,8vw,100px); line-height:1; font-weight:900; letter-spacing:2px; font-style:italic;
+    background:linear-gradient(180deg,#fff 0%,#ffd319 35%,#ff71ce 62%,#b967ff 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 30px rgba(255,113,206,.45));
+  }
+  .sub { color:#9aa8e0; margin:26px 0 34px; max-width:570px; line-height:2.05; font-size:15px; }
+  .sub b { color:#01cdfe; }
+  .btns { display:flex; gap:16px; }
+  .btn {
+    padding:13px 32px; font-size:14px; font-weight:700; letter-spacing:2px; text-decoration:none; cursor:pointer;
+    color:#0b0322; border:none;
+    background:linear-gradient(120deg,#01cdfe,#b967ff);
+    box-shadow:0 0 26px rgba(1,205,254,.45); transition:.2s;
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 0 44px rgba(185,103,255,.75); }
+  .btn.ghost { background:transparent; color:#ff71ce; box-shadow:inset 0 0 0 1px rgba(255,113,206,.65), 0 0 20px rgba(255,113,206,.25); }
+  .tags { margin-top:44px; display:flex; gap:10px; flex-wrap:wrap; }
+  .tag { font-size:12px; color:#01cdfe; border:1px solid rgba(1,205,254,.45); padding:5px 14px; }
+  section { padding:64px 0; }
+  h2 { font-size:24px; margin-bottom:32px; letter-spacing:4px; color:#fff; }
+  h2 span { color:#ff71ce; text-shadow:0 0 16px rgba(255,113,206,.9); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card {
+    background:rgba(16,8,44,.72); border:1px solid rgba(185,103,255,.35);
+    border-radius:10px; padding:26px; transition:.25s;
+    box-shadow:inset 0 0 30px rgba(120,60,255,.08);
+  }
+  .card:hover { transform:translateY(-6px); border-color:#01cdfe; box-shadow:0 0 34px rgba(1,205,254,.25); }
+  .avatar { width:60px; height:60px; border-radius:50%; margin-bottom:16px; display:grid; place-items:center; font-size:24px;
+    background:linear-gradient(135deg,#01cdfe33,#ff71ce33); border:1px solid rgba(1,205,254,.5); }
+  .card b { font-size:17px; color:#fff; }
+  .card em { display:block; font-style:normal; color:#7f8cff; font-size:12px; margin:4px 0 12px; }
+  .card p { font-size:13px; color:#9aa8e0; line-height:1.95; }
+  footer { padding:44px 0 60px; text-align:center; color:#5f6ba0; font-size:12px; letter-spacing:4px; }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <nav>
+    <div class="brand">LeMU · DEEP SEA PARK</div>
+    <div><a href="#">PROLOGUE</a><a href="#">CURE</a><a href="#">ARCHIVE</a><a href="#">TPG</a></div>
+  </nav>
+  <div class="hero">
+    <div class="kicker">KID · Infinity 系列 · 2002</div>
+    <h1>EVER17</h1>
+    <p class="sub">2017 年 5 月 1 日，海底主题公园<b>LeMU</b>在事故中崩塌，六名男女被困于 51 米深的水压之下。氧气还有 119 小时——而在他们不知道的地方，一个名为 <b>Blick Winkel</b> 的"视点"正注视着这一切。<b>这不是 escape 的时间，这是寻找真实的时间。</b></p>
+    <div class="btns">
+      <a class="btn" href="#">▶ DIVE INTO LeMU</a>
+      <a class="btn ghost" href="#">視点切替</a>
+    </div>
+    <div class="tags"><span class="tag">科幻悬疑</span><span class="tag">密室</span><span class="tag">叙诡</span><span class="tag">双主角</span></div>
+  </div>
+  <section>
+    <h2>被困的 <span>六人</span></h2>
+    <div class="cards">
+      <div class="card"><div class="avatar">🫧</div><b>茜ヶ崎空</b><em>CV：田村ゆかり</em><p>自称是 LeMU 的"幽灵"。活泼、谜团比空气还多的少女，她的真实身份是全作最大旋涡的中心。</p></div>
+      <div class="card"><div class="avatar">🎶</div><b>倉成武</b><em>CV：保志総一朗</em><p>被困水下的普通青年，冲动而善良。正因足够"普通"，才撑起了全作最著名的视角翻转。</p></div>
+      <div class="card"><div class="avatar">⚽</div><b>田中優美清春香菜</b><em>CV：小林沙苗</em><p>名字难念度全作第一的元气高中生。深海之下，她是永不熄灭的那束光。</p></div>
+    </div>
+  </section>
+  <footer>— ZWEI · DREI · VIER · INFINITY —</footer>
+</div>
+<script>
+/* 合成波海面：透视网格 + 落日条纹 + 鼠标激起涟漪把网格粒子推开 */
+const cvs = document.getElementById('fx'), ctx = cvs.getContext('2d');
+const mouse = { x:-9e3, y:-9e3 };
+let W, H;
+const ripples = [];
+function resize(){ W=cvs.width=innerWidth; H=cvs.height=innerHeight; }
+addEventListener('resize', resize);
+addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
+addEventListener('click', e => { ripples.push({ x:e.clientX, y:e.clientY, r:0 }); });
+resize();
+(function tick(t){
+  t/=1000;
+  const horizon = H*0.52;
+  ctx.clearRect(0,0,W,H);
+  /* 天空渐变 */
+  const sky = ctx.createLinearGradient(0,0,0,horizon);
+  sky.addColorStop(0,'#0b0322'); sky.addColorStop(.55,'#2a0a54'); sky.addColorStop(1,'#7a1e6c');
+  ctx.fillStyle = sky; ctx.fillRect(0,0,W,horizon);
+  /* 落日与条纹 */
+  const sx = W*0.5, sy = horizon-40, sr = Math.min(W,H)*0.23;
+  const sun = ctx.createLinearGradient(0,sy-sr,0,sy+sr);
+  sun.addColorStop(0,'#ffd319'); sun.addColorStop(.6,'#ff71ce'); sun.addColorStop(1,'#b967ff');
+  ctx.save();
+  ctx.beginPath(); ctx.arc(sx,sy,sr,0,7); ctx.clip();
+  ctx.fillStyle = sun; ctx.fillRect(sx-sr,sy-sr,sr*2,sr*2);
+  ctx.fillStyle = '#0b0322';
+  for (let i=0;i<7;i++){ const y = sy - sr + (i*sr*2)/7 + t*6 % (sr*2/7); ctx.fillRect(sx-sr, y, sr*2, 3+i*1.6); }
+  ctx.restore();
+  /* 星 */
+  for (let i=0;i<40;i++){
+    const x = (i*97.3)%W, y = (i*53.7)%(horizon*0.6);
+    ctx.fillStyle = 'rgba(255,255,255,'+(0.2+0.5*Math.abs(Math.sin(t+i)))+')';
+    ctx.fillRect(x,y,1.4,1.4);
+  }
+  /* 海面网格：横线随波起伏，竖线向消失点汇聚；鼠标附近波峰被推开 */
+  const sea = ctx.createLinearGradient(0,horizon,0,H);
+  sea.addColorStop(0,'#3b1160'); sea.addColorStop(1,'#0b0322');
+  ctx.fillStyle = sea; ctx.fillRect(0,horizon,W,H-horizon);
+  ctx.strokeStyle = 'rgba(1,205,254,.5)'; ctx.lineWidth = 1;
+  for (let i=1;i<=14;i++){
+    const p = i/14, y = horizon + p*p*(H-horizon) + Math.sin(t*1.8+i)*2.5*p;
+    ctx.globalAlpha = .12+p*.5;
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+  }
+  for (let i=-11;i<=11;i++){
+    ctx.globalAlpha = .25;
+    ctx.beginPath(); ctx.moveTo(sx+i*22, horizon); ctx.lineTo(sx+i*(W*0.09), H); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  /* 涟漪环（点击产生） */
+  for (let i=ripples.length-1;i>=0;i--){
+    const r = ripples[i]; r.r += 3.2;
+    ctx.strokeStyle = 'rgba(255,113,206,'+Math.max(0,.6-r.r/260)+')';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r, r.r*.4, 0, 0, 7); ctx.stroke();
+    if (r.r > 240) ripples.splice(i,1);
+  }
+  /* 鼠标光晕 */
+  const g = ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,90);
+  g.addColorStop(0,'rgba(1,205,254,.14)'); g.addColorStop(1,'transparent');
+  ctx.fillStyle = g; ctx.fillRect(mouse.x-90,mouse.y-90,180,180);
+  requestAnimationFrame(tick);
+})(0);
+</script>
+</body>
+</html>

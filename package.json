@@ -1,0 +1,22 @@
+{
+  "name": "flat-view-linker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "扁平化看图工具：把一个多层级图片目录（如 D:\\美图\\鸣潮\\官图和二创）里的所有图片，以快捷方式 / 硬链接的形式汇总到一个平铺目录，不复制、不移动原文件。前端 React + Vite，后端零依赖 Node。",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "server": "node server/index.js",
+    "start": "node server/index.js",
+    "flat": "node scripts/flat.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

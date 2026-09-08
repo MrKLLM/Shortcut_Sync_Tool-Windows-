@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>风格 05 · 极简白 × 《白色相簿2》</title>
+<style>
+  /* ============ 风格05：瑞士极简排版，白底黑字，标题由字符粒子组成，鼠标散开聚合 ============ */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#fafafa; color:#111; overflow-x:hidden; font-family:"Segoe UI","Microsoft YaHei UI",sans-serif; }
+  canvas#fx { position:fixed; inset:0; z-index:0; }
+  .wrap { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:0 36px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:30px 0; border-bottom:1px solid #111; }
+  .brand { font-weight:900; letter-spacing:1px; font-size:15px; }
+  nav a { color:#111; text-decoration:none; font-size:13px; margin-left:28px; }
+  nav a:hover { text-decoration:line-through; }
+  .hero { min-height:80vh; display:flex; flex-direction:column; justify-content:center; position:relative; }
+  .kicker { font-size:12px; letter-spacing:4px; color:#888; margin-bottom:20px; display:flex; align-items:center; gap:14px; }
+  .kicker::before { content:''; width:42px; height:1px; background:#111; }
+  h1 { font-size:clamp(60px,10vw,150px); font-weight:900; line-height:.98; letter-spacing:-2px; color:transparent; }
+  .sub {
+    display:flex; gap:60px; margin-top:46px; align-items:flex-start;
+  }
+  .sub p { max-width:460px; color:#444; line-height:2.1; font-size:14.5px; }
+  .meta { font-size:12px; color:#888; line-height:2.4; letter-spacing:1px; white-space:nowrap; }
+  .meta b { color:#111; }
+  .btns { margin-top:44px; display:flex; gap:0; }
+  .btn {
+    padding:16px 42px; background:#111; color:#fff; text-decoration:none; font-size:13px;
+    letter-spacing:3px; transition:.2s; position:relative;
+  }
+  .btn::after { content:'→'; margin-left:10px; transition:.2s; display:inline-block; }
+  .btn:hover { background:#e32636; }
+  .btn:hover::after { transform:translateX(6px); }
+  .btn.ghost { background:transparent; color:#111; border:1px solid #111; }
+  .btn.ghost:hover { background:#111; color:#fff; }
+  section { padding:80px 0; border-top:1px solid #111; }
+  .sec-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:44px; }
+  h2 { font-size:38px; font-weight:900; letter-spacing:1px; }
+  .sec-head span { font-size:12px; color:#888; letter-spacing:3px; }
+  .rows { border-top:1px solid #111; }
+  .row {
+    display:grid; grid-template-columns:70px 1fr 220px 260px; gap:20px;
+    padding:26px 6px; border-bottom:1px solid #ddd; align-items:baseline; transition:.2s;
+  }
+  .row:hover { background:#111; color:#fff; padding-left:22px; }
+  .row:hover .d { color:#bbb; }
+  .no { font-size:26px; font-weight:300; color:#888; }
+  .row b { font-size:24px; font-weight:800; letter-spacing:1px; }
+  .cv { font-size:12px; letter-spacing:2px; }
+  .d { font-size:13px; color:#666; line-height:1.9; }
+  footer { padding:40px 0 70px; font-size:11px; letter-spacing:3px; color:#888; display:flex; justify-content:space-between; border-top:1px solid #111; }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <nav>
+    <div class="brand">WHITE ALBUM2</div>
+    <div><a href="#">INTRODUCTORY CHAPTER</a><a href="#">CLOSING CHAPTER</a><a href="#">STAFF</a></div>
+  </nav>
+  <div class="hero">
+    <div class="kicker">AQUAPLUS · 2010-2012 · 峰城大附属高校・軽音部</div>
+    <h1 id="particleTitle">WHITE ALBUM2</h1>
+    <div class="sub">
+      <p>学园祭的余韵尚未散去，三人的冬天才刚刚开始。北原春希、小木曾雪菜、冬马和纱——练琴室的门关上之后，谁都没有再说出那句最重要的话。这是一部关于"背叛"与"真实"的，恋爱物语的最终形态。</p>
+      <div class="meta">
+        <b>原作</b>　Leaf<br/>
+        <b>脚本</b>　丸户史明<br/>
+        <b>音乐</b>　下川直哉<br/>
+        <b>篇幅</b>　两章 · 60h+
+      </div>
+    </div>
+    <div class="btns">
+      <a class="btn" href="#">开始阅读</a>
+      <a class="btn ghost" href="#">角色介绍</a>
+    </div>
+  </div>
+  <section>
+    <div class="sec-head"><h2>CHARACTERS</h2><span>三人，一个冬天</span></div>
+    <div class="rows">
+      <div class="row"><div class="no">01</div><b>小木曾雪菜</b><div class="cv">CV　米泽円</div><div class="d">歌姬般的微笑之下，藏着最普通的嫉妒与最彻底的执着。"我最喜欢的，是大家在一起的时候。"</div></div>
+      <div class="row"><div class="no">02</div><b>冬马和纱</b><div class="cv">CV　生天目仁美</div><div class="d">天才钢琴少女，塔楼里的独奏者。不擅长用语言表达，于是把一切都弹进了琴声里。</div></div>
+      <div class="row"><div class="no">03</div><b>北原春希</b><div class="cv">CV　水岛大宙</div><div class="d">优等生的自负与软弱。为了填补心里的洞，他选择同时欺骗包括自己在内的所有人。</div></div>
+    </div>
+  </section>
+  <footer><span>© AQUAPLUS / LEAF</span><span>MOUSE TO SCATTER THE TITLE</span></footer>
+</div>
+<script>
+/* 标题字符粒子：黑色小方点组成大标题，鼠标经过时散开成噪点、离开后聚合还原 */
+const cvs = document.getElementById('fx'), ctx = cvs.getContext('2d');
+const mouse = { x:-9e3, y:-9e3 };
+let W, H, parts = [];
+function textPoints(text, size){
+  const off = document.createElement('canvas'), o = off.getContext('2d');
+  off.width = W; off.height = H;
+  o.font = '900 ' + size + 'px "Segoe UI",sans-serif';
+  o.textAlign = 'center'; o.textBaseline = 'middle';
+  o.fillStyle = '#fff';
+  // 按容器左侧排布，与真实标题位置呼应
+  o.fillText(text, W*0.5, H*0.34);
+  const d = o.getImageData(0,0,W,H).data, pts = [];
+  const gap = 5;
+  for (let y=0;y<H;y+=gap) for (let x=0;x<W;x+=gap)
+    if (d[(y*W+x)*4+3] > 128) pts.push([x,y]);
+  return pts;
+}
+function build(){
+  parts = [];
+  let pts = textPoints('WHITE ALBUM2', Math.min(150, W/8.5));
+  const cap = 2600;
+  if (pts.length > cap){ const st = pts.length/cap; pts = pts.filter((_,i)=> i % Math.ceil(st) === 0); }
+  for (const [hx,hy] of pts) parts.push({
+    hx, hy, x: hx + (Math.random()-.5)*600, y: hy + (Math.random()-.5)*400,
+    vx:0, vy:0, r: .8 + Math.random()*1,
+  });
+}
+function resize(){ W = cvs.width = innerWidth; H = cvs.height = innerHeight; build(); }
+addEventListener('resize', resize);
+addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
+resize();
+(function tick(){
+  ctx.clearRect(0,0,W,H);
+  const R = 110;
+  for (const p of parts){
+    const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
+    if (d2 < R*R){ const d=Math.sqrt(d2)||1, f=(R-d)/R*5; p.vx+=dx/d*f; p.vy+=dy/d*f; }
+    p.vx += (p.hx-p.x)*0.02; p.vy += (p.hy-p.y)*0.02;
+    p.vx *= 0.88; p.vy *= 0.88;
+    p.x += p.vx; p.y += p.vy;
+    ctx.fillStyle = 'rgba(17,17,17,.92)';
+    ctx.fillRect(p.x, p.y, p.r*1.6, p.r*1.6); // 方形小点：更贴极简风
+  }
+  requestAnimationFrame(tick);
+})();
+/* 隐藏真实 H1（只给无 JS 环境兜底） */
+document.getElementById('particleTitle').style.visibility = 'hidden';
+</script>
+</body>
+</html>

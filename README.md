@@ -1,263 +1,374 @@
-#[ 中文版](README_cn.md)
+# Flat View Linker · 扁平化看图工具
 
-# Shortcut Sync Tool (Windows)
+**[English](README_EN.md) | 中文**
 
-<div align="center">
+把**多层嵌套**的图片目录（例如 `D:\美图\鸣潮\官图和二创\角色A\静态图\...`）里散落各处的图，**汇总到一个平铺目录**里，
+一个窗口就能翻完，不用一层层点进去。
 
-✨ **Fresh Anime-Inspired UI with Soft Pastels!** ✨  
-*Upgraded to CustomTkinter with async processing & elegant design*  
-*Soft Purple • Cherry Pink • Mint Green*
-
-[中文说明](CHANGELOG_RAINBOW.md) | [English Guide](#features)
-
-</div>
+核心特点：**不复制、不移动、不改名原图**。默认用**硬链接**，它和原图是同一个文件的两个名字，
+所以不占额外磁盘空间，缩略图、连翻、排序、搜索都和原图一模一样。
 
 ---
 
-## 🎨 What's New in v2.0?
+## 开发动机
 
-The GUI version has been completely redesigned with **fresh anime-inspired aesthetics** and **powerful new features**:
+> 这一节从 v1 的 README 原样保留——项目换了三套语言栈，但初心一个字没变。
 
-- 🎈 **Soft Pastel Color Scheme** - Elegant purple, cherry pink, and mint green palette
-- ⚡ **Async Processing** - Non-blocking UI with real-time progress tracking
-- 🎯 **Advanced Controls** - Cancel button, folder exclusion rules, config persistence
-- 📋 **Export Features** - Generate CSV/TXT reports of your shortcuts
-- 💾 **Smart Configuration** - Auto-save your preferences for next time
-- 🎨 **Enhanced Feedback** - Clean logs with gentle color coding (mint green✅ pink⚠️ purple❌)
+我有收集精美图片的习惯。为方便管理，曾创建子文件夹按角色分类图片，但这导致无法统一浏览所有图片，且倾向于仅从经常看到的图片中选择壁纸。因此，开发此脚本，在指定目录及其子文件夹中生成图片的快捷方式，并将所有快捷方式汇总到另一指定文件夹中，以便集中查看。
+
+v1 的快捷方式方案跑了两年，痛点也逐渐浮现：`.lnk` 在看图软件里**无法连翻**、资源管理器里缩略图只显示一个快捷方式图标、原图一旦移动就留下一堆死链。所以 v3 把「快捷方式」换成了**硬链接**——它就是原文件本身多了个名字，缩略图、连翻、搜索全部正常，还不占一字节空间。收集图片的习惯没变，只是方案进化了。
 
 ---
 
-## 📥 Download & Installation
+## 历史版本
 
-### 🎯 Method 1: Run .exe Directly (Recommended! No Installation Required) ✨
+| 版本 | 形态 | 关键词 |
+| --- | --- | --- |
+| **v1.0.1** | Python 命令行脚本 | 为图片批量创建 `.lnk` 快捷方式，增量跳过已处理文件 |
+| **v2.0.0** | Python GUI（彩虹梦幻版） | CustomTkinter 界面、异步进度条、排除文件夹、CSV/TXT 导出、打包 .exe |
+| **v3.0.0** ★ 当前 | Node + React + PowerShell | 快捷方式 → **硬链接扁平视图**；新增常驻同步、内置看图器（服务端缩略图 + 零重排瀑布流 + 灯箱）、智能视图（规则查询/标签/评分/以文搜图）、dHash 查重、AI 自动打标 |
 
-The simplest way — **no need to install Python or any dependencies!**
-
-1. **Download the Executable**  
-   Find `QuickShortcutGenerator.exe` in the project root, or [click here to download](QuickShortcutGenerator.exe)
-
-2. **Double-Click to Run**  
-   Simply double-click `QuickShortcutGenerator.exe` to launch the application
-
-3. **First Use**  
-   - Program automatically generates `config.json` configuration file
-   - Fill in the parameters and start using
-   - **No dependencies needed!**
+v1 / v2 的代码完整保存在本仓库的历史提交中（标签 `legacy-v2`），本版本（v3）是一次彻底重写：后端改为零 npm 依赖的 Node 本地服务，前端改为 React 单页应用。
 
 ---
 
-### 🛠️ Method 2: Run from Source Code (Requires Python Environment)
+## 一、快速开始
 
-If you want to run from source code or make modifications:
-
-1. **Install Python** (Python 3.9+ recommended)  
-   - Download: [Python Official Website](https://www.python.org/downloads/)
-   - ⚠️ **Important**: Check "Add Python to PATH" during installation
-
-2. **Install Dependencies**
-   ```bash
-   cd generate_shortcuts
-   pip install -r requirements.txt
-   ```
-
-3. **Run the Application**
-   ```bash
-   python generate_shortcuts_GUI.py  # Fresh anime-inspired version!
-   ```
-
----
-
-## ⚡ Quick Start
-
-### Using the .exe Executable (Fastest)
-
-```
-1. Double-click QuickShortcutGenerator.exe
-2. Enter source directory and shortcut directory
-3. Click "🚀 开始生成" (Start)
+```bat
+start.bat
 ```
 
-### Running from Source Code
+双击即可。首次运行会自动 `npm install` + 构建前端，然后启动本地服务并打开 <http://localhost:8787>。
+关闭那个黑窗口就是停止服务。
 
-```bash
-python generate_shortcuts/generate_shortcuts_GUI.py
-```
+界面上只有三步：
 
----
+| 步骤 | 位置 | 说明 |
+| --- | --- | --- |
+| ① 扫源 | 左上「源目录」 | 选你的图库根目录，可以添加多个 |
+| ② 定输出 | 左上「输出目录」 | 建议放在原目录旁边，程序会自动排除它，不会把自己扫进去 |
+| ③ 生成 | 右上「① 扫描预览」→「② 开始生成」 | 先预览扁平后的文件名，确认无误再生成 |
 
-**Get Started:**
-```bash
-pip install -r generate_shortcuts/requirements.txt
-python generate_shortcuts/generate_shortcuts_GUI.py  # Fresh anime-inspired version!
-```
-
----
-
-A lightweight tool for batch creating Windows shortcuts. It only generates shortcuts for newly added files (automatically skips already processed files, no duplicate creation, no pop-up overwrite prompts). Ideal for centrally managing shortcuts of scattered files (e.g., images, documents) for unified browsing.
-
-## Development Motivation
-
-I have a habit of collecting beautiful images. For easy management, I once created subfolders to classify images by character, but this made it impossible to browse all images uniformly, and I tended to choose wallpapers only from the ones I saw frequently. Therefore, I developed this script to generate shortcuts for images in a specified directory and its subfolders, and aggregate all shortcuts into another designated folder for centralized viewing.
-
-## Features
-
-- 🚀 **Incremental Sync**: Only create shortcuts for new files, skip existing ones to avoid duplicates
-- 📁 **Path Compatibility**: Automatically handle absolute paths to avoid recognition errors from relative paths
-- 🎨 **Custom Extensions**: Support custom file types (default supports common image formats)
-- 🖥️ **Dual Version Support**: Command-line version and GUI version available for different usage habits
-- 📝 **Persistent Records**: Generate a record file for incremental sync on subsequent runs
-
-## Prerequisites
-
-### 1. Install Python
-
-The tool is developed based on Python (Python 3.8+ is recommended):
-
-- **Download Link**: [Python Official Download](https://www.python.org/downloads/)
-- **Installation Note**: Check "Add Python to PATH" (otherwise Python cannot be called in the command line)
-
-### 2. Install Required Libraries
-
-This library is used to call Windows system APIs to create shortcuts. Open Command Prompt/Terminal and run:
-
-```bash
-pip install -r generate_shortcuts/requirements.txt
-```
-
-Or manually install:
-```bash
-pip install pywin32>=306
-pip install customtkinter>=5.2  # For GUI version
-```
-
-## Usage
-
-### Method 1: GUI Version (Recommended, Easier to Operate) ✨
-
-**Fresh anime-inspired design with elegant pastel colors!**  
-*Soft Purple • Cherry Pink • Mint Green*
-
-1. **Download** the project files and locate `generate_shortcuts_GUI.py`
-2. **Double-click** to run the file (or execute `python generate_shortcuts_GUI.py` in the command line)
-3. **Interface Configuration**:
-   - **Source Directory**: Select the root directory of the original files (supports subfolder traversal)
-   - **Shortcut Directory**: Select the directory for centralized storage of shortcuts (the tool will create this directory automatically)
-   - **Supported File Types**: Enter the file extensions to process (separated by commas, e.g., `.jpg,.png,.webp`)
-   - **Exclude Folders** *(New!)*: Add folders to skip during processing
-4. Click **"🚀 开始生成"** and watch the progress bar and color-coded logs
-5. **Advanced options**: Save config, export list, open directory
-
-👉 **[Full GUI Documentation](generate_shortcuts/CHANGELOG_RAINBOW.md)**
-
-### Method 2: Command-Line Version
-
-The original CLI version remains unchanged:
-
-1. Open `generate_shortcuts_original.py` and modify the parameters in the "Custom Configuration" section:
-
-```python
-# === Custom Configuration ===
-SOURCE_DIR = r"E:\美图\鸣潮\官图和二创"          # Your source file root directory
-SHORTCUT_DIR = r"E:\美图\鸣潮\官图和二创(浏览专用)" # Shortcut storage directory
-SUPPORTED_EXTS = {".jpg", ".jpeg", ".png"}    # File formats to process
-```
-
-2. Save the file, then double-click to run it, or execute in the command line:
-
-```bash
-python generate_shortcuts_original.py
-```
-
-## Custom Configuration Description
-
-| Configuration Item       | Description                                                                                                            |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| **Source Directory**     | Root directory of original files; the tool traverses all subfolders for specified file types                           |
-| **Shortcut Directory**   | Directory for centralized storage of shortcuts (automatically created if not exists)                                   |
-| **Supported File Types** | Only process files with specified extensions (lowercase); default supports `.jpg`/`.jpeg`/`.png`/`.bmp`/`.webp`/`.gif` |
-
-## Advanced Features (GUI v2.0+)
-
-| Feature | Description |
-|---------|-------------|
-| **🔄 Exclude Folders** | Skip specific subfolders during scanning |
-| **💾 Save Configuration** | Automatically remember your settings for next run |
-| **📊 Progress Bar** | Real-time display of processing progress |
-| **⏹️ Cancel Button** | Stop processing at any time |
-| **📋 Export List** | Generate CSV/TXT reports of created shortcuts |
-| **📂 Open Directory** | Quick access to shortcut storage folder |
-| **🎨 Color-Coded Logs** | Mint Green✅ / Cherry Pink⚠️ / Deep Purple❌ |
-
-## 🎨 Fresh Anime-Inspired Color Palette
-
-The GUI features a soft, gentle color scheme perfect for extended use:
-
-| Color | Hex Code | Usage | Description |
-|-------|----------|-------|-------------|
-| **Soft Purple** | `#E0B0FF` | Primary | Titles, buttons, highlight labels |
-| **Cherry Pink** | `#FFB6D9` | Accent | Warnings, delete actions, special buttons |
-| **Mint Green** | `#B8E6D5` | Secondary | Shortcut directory, progress info |
-| **Deep Purple** | `#2D2D44` | Text | Main content text |
-| **Light Purple** | `#F5F0FF` | Background | Soft background in light mode |
-
-## Notes
-
-- ✅ **Only supports Windows** (relies on Windows API, not compatible with macOS/Linux)
-- ✅ **Avoid special characters** (e.g., full-width Chinese symbols, emoji) in the path of source/shortcut directories
-- ⚠️ **Do not manually delete** `shortcut_sync_record.json` (stored in the shortcut directory) — deletion will cause duplicate shortcut creation
-- 💡 **GUI Configuration**: User preferences are saved to `config.json` (not tracked in Git for privacy)
+生成完点「打开输出目录」，直接用系统照片查看器 / Honeyview / IrfanView 连翻即可。
 
 ---
 
-## 📋 Changelog
+## 二、四种模式怎么选（最重要的一项）
 
-### v2.0.0 - Rainbow Dream Edition (Now Available as .exe!)
+缩略图体验是选型的唯一关键。
 
-#### 🎉 Complete Redesign
-- ✨ CustomTkinter framework + dark theme
-- 🌈 Fresh anime-inspired palette (Soft Purple, Cherry Pink, Mint Green)
-- 💫 Rounded buttons, shadow effects, friendly UI design
+| 模式 | 缩略图 | 看图软件连翻 | 额外占空间 | 跨盘 | 权限要求 | 适用场景 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **硬链接 hardlink** ✅ 默认 | ✅ 正常 | ✅ 可以 | ❌ 0 字节 | ❌ 必须同盘 | 无 | **同盘首选** |
+| 快捷方式 .lnk | ❌ 只显示看图器图标 | ❌ 多数无法连翻 | ~1–4 KB | ✅ | 无 | 跨盘、或不想动原文件索引 |
+| 符号链接 symlink | ⚠️ 部分程序正常 | ⚠️ 视程序而定 | ❌ 0 字节 | ✅ | 管理员 / 开发者模式 | 跨盘且要「真身」 |
+| 复制文件 copy | ✅ 正常 | ✅ 可以 | ✅ 全量 | ✅ | 无 | 以上都不可用时的兜底 |
 
-#### 🚀 Core Features Enhanced
-- **Async Processing** - Non-blocking UI with real-time updates
-- **Progress Bar** - Shows processed files / total files count
-- **Task Control** - Cancel ongoing sync at any time
-- **Config Persistence** - Auto-save settings for next use
-- **Exclusion Rules** - Skip specific folders during processing
+### 为什么默认硬链接
 
-#### 📋 Advanced Functions
-- **Export Reports** - Generate CSV/TXT lists of shortcuts
-- **Quick Access** - Open shortcut directory with one click
-- **Smart Tracking** - Automatically detect new files, avoid duplicates
-- **Error Handling** - Detailed messages for permissions, missing files, etc.
-- **Color-Coded Logs** - Mint Green✅ / Cherry Pink⚠️ / Deep Purple❌
+- **它就是原文件本身**，只是多了一个目录项。资源管理器看到的是真图，缩略图缓存正常生成。
+- **不占空间**：一个文件无论有几个硬链接，数据块只有一份。属性里看到的「大小」是逻辑大小，实际磁盘占用不变。
+- **删链接不影响原图**：删除只是减少一个目录项，只要还有别的名字指向它，数据就在。
+- **改链接＝改原图**：两边是同一份数据，在扁平目录里旋转/删除会作用到原图（这也是它的"真身"属性）。
 
-#### 📦 New Additions
-- **🎯 Executable File** - No Python needed, double-click to run!
-- Pillow image processing library support
+### 什么时候不能用硬链接
 
----
+- 输出目录和源目录**不在同一个盘符**（NTFS 硬链接不能跨卷）。切到 `.lnk` 或 `symlink`。
+- 源在 **exFAT / FAT32 / 网络驱动器 / 部分云同步盘**（如 OneDrive 的按需文件）上。切到 `.lnk`。
 
-### v1.0.1 - Original Version (Still Available)
+### 切换模式前
 
-- Command-line version updates
-- Backward compatibility maintained
+旧的快捷方式和新的硬链接会**混在同一个输出目录**里，所以换模式前请先点右上「清空 .lnk」，再重新生成。
 
 ---
 
-## 📌 Version Information
+## 三、命名规则
 
-| Item | Description |
-|------|-------------|
-| **GUI Version** | Rainbow Dream Edition v2.0.0 |
-| **Original Version** | Command-line v1.0.1 |
-| **Supported OS** | Windows only (requires COM API) |
-| **Executable** | QuickShortcutGenerator.exe (v2.0.0) |
+扁平化最怕重名，所以默认用「父目录_文件名」把来源带进名字里。
+
+| 规则 | 示例 | 说明 |
+| --- | --- | --- |
+| `原文件名` | `a.jpg` | 最干净，重名时自动加 `(2)` `(3)` |
+| **`父目录_文件名`** ✅ 默认 | `西格莉卡_a.jpg` | 推荐。带上一角色/分组名，翻图时能看出出处 |
+| `完整路径_文件名` | `西格莉卡_静态图_a.jpg` | 层级深时保留完整线索 |
+| `父目录_文件名_序号` | `西格莉卡_a_001.jpg` | 严格按目录顺序编号，适合要排序的场景 |
+
+- 分隔符默认是 `_`，在「命名规则」下方可以改成 `-`、`~` 等任意字符。
+- 重名处理：`a.jpg` → `a (2).jpg` → `a (3).jpg`，不会覆盖。
+- 「完整路径」里的非法字符（`/ \ : * ? " < > |`）会自动换成 `-`。
 
 ---
 
-## 🤝 Feedback & Support
+## 四、过滤条件
 
-Found a bug or have a suggestion? Feel free to open an issue or contact us.
+| 项 | 说明 |
+| --- | --- |
+| 扩展名 chips | 勾选要处理的文件类型，默认 `jpg jpeg png gif webp bmp` |
+| 关键字 | 文件名包含该词才处理，例如填 `立绘` 只挑立绘 |
+| 最小体积 KB | 过滤掉太小的图标/占位图，`0` 表示不过滤 |
+| 最大层级 | `0` 不限；设 `1` 表示只取源目录的直接子目录 |
+| 排序 | 目录+文件名 / 修改时间（新在前）/ 体积（大在前） |
+| 包含源目录根层的散落文件 | 勾选后，直接躺在源目录根下的图也会被收进来 |
+| 覆盖已存在的同名条目 | 默认**关闭**（跳过），打开则替换 |
 
-**💝 Thank you for using! Enjoy creating your shortcuts! ✨**
+---
+
+## 五、撤销与历史
+
+每次生成都会写一份**清单（manifest）**，记录这次创建的所有链接路径。
+
+- 右侧「生成历史」列出全部记录，点「撤销」即可删除这次生成的全部链接。
+- 撤销**只删清单里记录的条目**，并且删除前会校验（`nlink > 1` 或 `.lnk`）；非链接文件一律拒绝删除，原图永远安全。
+- 增量运行时如果**没有新建任何条目，不会写清单**，历史里不会出现空记录。
+- 「清空 .lnk」用于批量清理输出目录里的旧快捷方式（换模式前用）。
+
+---
+
+## 六、常驻同步（Watch 模式）★ 推荐
+
+一次性生成是「跑一次就结束」，常驻同步是「视图一直活着」：
+顶部切到「**常驻同步**」页签，用当前配置建一个视图并启动——之后**源目录新增图，扁平目录自动多出来；删图自动反映**，图库加了新图不用再手动跑。
+
+- **原理**：`fs.watch` 递归监听源目录（去抖 1.5s），外加 60s 一次的定时兜底扫描，保证最终一致。
+- **不占用**：停止监听后一切照旧；服务重启会自动拉起上次处于运行状态的视图。
+- **隐藏语义**：你在扁平目录里手动删掉某张图，视为「想隐藏它」，不会自动重建（可一键恢复）。
+- **删除视图**：只解除监听，不删原图也不删已生成的链接。
+
+### 孤立项保护（重要）
+
+按模式分治，避免误删最后一份图：
+
+| 模式 | 源图被删后的行为 |
+| --- | --- |
+| 快捷方式 / 符号链接 | 自动摘除空壳链接（只是指针，没有数据） |
+| **硬链接 / 复制** | **自动保留**，标记为「孤立」，界面上提示后由你手动清理 |
+
+原因：硬链接模式下源图被删，扁平目录里那份就成了**世界上最后一份**，自动删等于毁图。
+所以宁可保守：保留并标红提示，确认不要了再点「清理孤立」。
+
+### 需要数据库吗
+
+**不需要。** 视图定义和同步状态都存 JSON（`server/data/watches.json` + `watch-state/*.json`），
+量级是「每视图一张 名字→路径 对照表」，几千条 JSON 读写毫无压力，还免装依赖、能直接打开看。
+等做到方向 C/D（规则查询、pHash 去重、标签检索）再上 SQLite。
+
+---
+
+## 七、内置看图器 ★
+
+扁平化的终点就是「一个窗口翻完所有图」——所以干脆做进网页里，连资源管理器都不用开。
+顶部切到「**看图**」页签，选目录（默认就是你的输出目录，也有一键切换常驻视图输出的快捷入口）点「载入」。
+
+- **缩略图墙（默认走缩略图）**：网格里的 `<img>` 一律加载 `≤480px` 的 JPEG 缩略图（服务端 PowerShell 批量生成，存 `server/data/thumbs/<dev>-<ino>.jpg`），单张几十 KB，886 张滚到底也不卡。缩略图没建好时会先回退原图显示，建完自动换上。
+- **零重排布局**：瀑布流不再是 CSS columns（那玩意儿图片加载一张就全体重排一次，看起来像一直在加载）。改用 JS 均衡分栏——按索引里现成的宽高把图分进当前最矮的列，`<img>` 提前写死 `width/height` 占位，加载过程布局纹丝不动。
+- **灯箱**：点任意一张进入大图。`←` `→` 翻页、`Esc` 关闭、点图片切 **1:1 原始尺寸**、自动预加载相邻两张（翻页不用等）。灯箱里永远是原图，缩略图只在网格里。
+- **排序 / 过滤**：按文件名、修改时间、体积排序；关键字即时过滤。全在客户端做，元数据一次拿全，改起来零延迟。
+- **缩略图管理**：进入看图页自动后台补建缺的缩略图（增量、幂等，复跑秒级）；工具栏实时显示「建缩略图 x/y」进度，建完显示「缩略图 n 张」。键与图片索引同源（NTFS 文件标识），改名不失效、硬链接的两个路径共享同一张。
+
+---
+
+## 八、智能视图（规则聚合 + 标签评分）★
+
+「智能视图」页签 = 方向 C 的雏形：不再按目录找图，**按条件查图**。
+
+- **规则**：横图/竖图/方图、≥1080p/2K/4K（零依赖直接读图片头拿宽高）、体积下限、最近 24 小时/7 天/30 天/一年内、文件名关键字、标签、最低评分。
+- **索引**：目录 + 扩展名勾选后**自动增量建索引**（886 张约 1.4 秒，只扫顶层、记录宽高/体积/修改时间，存 `server/data/img-index.json`）。重复建只处理有变化的。
+- **标签与评分**：灯箱里直接打标签、评 1~5 星，写进索引；「按评分排序」「必须含标签 xx」都靠它。
+- **正斜杠容错**：目录条件统一 `path.normalize` 后比较，`D://美图//...` 和 `D:\美图\...` 都能命中。
+
+---
+
+## 九、dHash 查重 ★
+
+「查重」页签 = 方向 D：找出**同一张图的不同版本**——改了名的副本、缩放图、重压缩图、带水印的转载版。收集官图和二创时最痛的就是这个。
+
+### 用法
+
+1. 选目录（默认你的扁平视图目录，也可以把整个 `D:\美图` 加进来跨库比对）
+2. 点「① 建索引」——把每张图缩成 9×8 灰度网格，算 64 位 dHash。**增量**：886 张首库约 5 分钟（瓶颈在解码 4K 大图，分 100 张一批跑防止 PowerShell 内存爆掉），之后有新图只解码新图，复跑秒级
+3. 选相似标准，点「② 查找重复」
+
+| 档位 | 距离 | 能抓到什么 |
+| --- | --- | --- |
+| 完全相同 | 0 | 同一张图的另一个文件名 |
+| 近似重复 | ≤5 | 缩放 / 重压缩 / 轻微裁剪 |
+| 标准 | ≤8 | 推荐起点 |
+| 宽松 | ≤12 | 带水印 / 调过色的转载版（误报也会变多） |
+
+### 删除语义（只有一种删除，且是安全的）
+
+组内每张图只有「**移出视图**」一个删除动作：**只删链接**（`.lnk` / 符号链接 / `nlink>1` 的硬链接），原图文件不动；如果该目录同时是常驻视图的输出，会自动标记隐藏、不再重建。碰到 `nlink=1` 的文件本体（比如你把源图导进了查重目录），后端直接拒绝并提示手动处理——**工具永不删除最后一份**。
+
+组级快捷操作「保留最大，其余移出」：按 面积 → 体积 排序，第一张保留，其余移出（有确认弹窗列出全部文件名）。
+
+### 技术
+
+- 解码走 PowerShell + .NET `System.Drawing`（jpg/png/bmp/gif/tiff，webp 不支持会跳过并计入错误），零 npm 依赖
+- 存的是 72 字节灰度网格而非哈希值本身（`server/data/img-hash.json`），以后换算法不用重新解码全库
+- 并查集聚类，886 张两两比对毫秒级；几万张以内都不需要数据库
+- 查重页的网格同样走缩略图服务（≤480px），不再直接解码 4K 原图
+
+---
+
+## 十、AI 自动打标 ★
+
+「智能视图」里的方向 E：接一个 OpenAI 兼容的视觉模型，把库里没标签的图**批量打上中文标签 + 一句话描述**，之后可以直接用关键字搜图。
+
+### 用法
+
+1. 智能视图页签展开「AI 自动打标」，第一次先点「配置」：
+   - **接口地址**：默认 `https://apihub.agnes-ai.com/v1`，任何 OpenAI 兼容接口都行
+   - **API Key**：只存本机 `server/data/ai.json`，界面上永远只显示尾 4 位
+   - **模型**：默认 `agnes-2.5-flash`（要支持 `image_url` 多模态）
+   - **并发**：1~4，默认 2
+2. 选目录（默认扁平视图），点「开始打标」——没有标签的图才会送去识别，**增量**，已打过的自动跳过
+3. 想重来就勾「覆盖模式」：旧的 AI 标签会被摘掉换成新的，**手动打的标签永远不动**
+
+识别结果（4~8 个标签 + ≤30 字描述）写进图片索引，关键字搜图从此同时匹配**文件名 / 描述 / 标签**——比如搜「白色」能把没在文件名里出现但画面是白色系的图全捞出来。
+
+### 语义与安全
+
+- 图先在本地压成 ≤640px 的 JPEG 再上传，4K 原图不出门
+- 文件名会作为「可能是角色名」的提示发给模型，拿不准就不猜
+- 401/403（key 无效）立即停批；429/5xx/超时自动重试；随时可「停止」，当前这张处理完就收工
+- 花的是 API 的钱：886 张按千图几毛到几块钱的行情，跑全库前可以先圈个小目录试水
+
+---
+
+## 十一、命令行用法（不打开界面也能跑）
+
+```bat
+npm run flat                                  :: 增量生成（默认硬链接 + 父目录命名）
+npm run flat -- --mode shortcut               :: 改用快捷方式
+npm run flat -- --clean                       :: 先清空输出目录的旧 .lnk
+npm run flat -- --naming parent-index         :: 命名改成「角色_文件名_001」
+npm run flat -- --source "D:\其它目录"         :: 指定源（可重复传）
+npm run flat -- --output "D:\某处"             :: 指定输出目录
+npm run flat -- --ext png,jpg --min-size 100  :: 只要 png/jpg 且 ≥100KB
+npm run flat -- --open                        :: 完成后自动打开输出目录
+```
+
+已存在的条目会自动跳过，所以**重复执行就是「增量补齐新图」**，图库加了新图再跑一次即可。
+
+完整参数：`--source --output --mode --naming --separator --ext --min-size --filter --max-depth --sort --clean --overwrite --open`
+
+### 独立 PowerShell 脚本
+
+如果不想装 Node，可以用 `scripts/Create-FlatShortcuts.ps1`（右键「使用 PowerShell 运行」）：
+
+```powershell
+.\scripts\Create-FlatShortcuts.ps1 `
+  -Source  "D:\美图\鸣潮\官图和二创" `
+  -Output  "D:\美图\鸣潮\官图和二创(扁平视图)" `
+  -Mode    Hardlink `
+  -Naming  Parent `
+  -Clean -Open
+```
+
+参数：`-Source -Output -Mode -Naming -Separator -MaxDepth -MinSizeKB -Filter -Clean -Open`
+
+---
+
+## 十二、界面上的几个「少见」交互
+
+都是可选的视觉层，不影响功能，也不吃性能：
+
+| 效果 | 位置 | 说明 |
+| --- | --- | --- |
+| 散开 → 聚合 | 全屏底层 + 顶部标题 | **触发范围≈整个网页，位移被软夹紧得很小**（网格 ≤9px、标题 ≤24px）：鼠标在哪都有反应，但只是整页轻微呼吸，不再飞半个屏幕；位移越大越泛红 |
+| 反色墨点光标 | 跟随鼠标 | `mix-blend-mode: difference`，白底呈黑，扫过黑字时反相成白 |
+| 双环延迟 | 跟随鼠标 | 内点跟得紧、外环跟得松，快速移动时拖出墨迹，停下后重合 |
+| 磁性按钮 | 主操作按钮 | 光标进入 140px 内，按钮被轻轻"吸"过去（最多偏移 30%） |
+| 整行反相 | 表格/历史/分布条 | hover 不是变浅灰，而是整行黑底白字 |
+| 自下而上填充 | 按钮、扩展名 chips | hover 时色块从底部 `scaleY` 长上来 |
+
+手感的旋钮都在 `src/App.jsx` 这一行：
+
+```jsx
+<SwissFX text="FLAT VIEW" anchorRef={bandRef} titleRadius={180} />
+```
+
+- `titleRadius`：标题粒子的受扰半径。
+- `gridRadius`：网格触发半径，**不传 = 自动取屏幕对角线 ×0.55（≈全页可触发）**；想改回局部触发就传个具体数值如 `145`。
+- 位移上限在 `SwissFX.jsx` 顶部常量：`MAX_OFF_GRID` / `MAX_OFF_TITLE`。
+
+系统开启「减弱动效」时会自动降级为静态。
+
+---
+
+## 十三、目录结构
+
+```
+generate_shortcuts/
+├─ start.bat                     双击启动（装依赖 → 构建 → 开服务 → 开浏览器）
+├─ src/                          前端（React 18 + Vite）
+│  ├─ App.jsx                    主界面（页签：生成 / 常驻同步）
+│  ├─ api.js                     与本地后端通信
+│  ├─ styles.css                 瑞士极简样式
+│  └─ components/
+│     ├─ SwissFX.jsx             散开/聚合粒子层（canvas，空闲自动停帧）
+│     ├─ InkCursor.jsx           反色双环光标
+│     ├─ ViewerPanel.jsx         内置看图器（均衡分栏缩略墙 + 灯箱）
+│     ├─ ThumbImg.jsx            缩略图 <img>（404 自动回退原图，智能视图/查重/看图共用）
+│     ├─ Lightbox.jsx            灯箱组件（看图器/智能视图共用）
+│     ├─ SmartPanel.jsx          智能视图（规则查询 + 标签评分 + AI 打标）
+│     ├─ DupePanel.jsx           dHash 查重面板（相似分组 / 保留最大 / 移出视图）
+│     ├─ WatchPanel.jsx          常驻同步面板（视图列表 / 状态 / 日志）
+│     ├─ DirPicker.jsx           目录选择弹窗（浏览器不能直接选本地目录，走后端枚举）
+│     └─ Starfield.jsx           早期星空方案，保留备用
+├─ server/
+│  ├─ index.js                   零依赖 HTTP 服务（端口 8787），生产模式托管 dist/
+│  ├─ lib/fsutils.js             核心能力：扫描 / 命名 / 建链 / 撤销 / 清单
+│  ├─ lib/watcher.js             常驻同步：监听 / 增量 diff / 孤立与隐藏语义
+│  ├─ lib/imgidx.js              图片索引：读图片头拿宽高 / 规则查询 / 标签评分 / 描述
+│  ├─ lib/thumbs.js              缩略图服务：批量后台建 / 按需单张兜底（键 = NTFS 文件标识）
+│  ├─ lib/thumb-batch-ps.ps1     批量缩图（System.Drawing，100 张/批防内存爆）
+│  ├─ lib/thumb-ps.ps1           单张缩图（AI 打标上传前压图用）
+│  ├─ lib/aitag.js               AI 自动打标：OpenAI 兼容视觉接口 / 增量 / 覆盖 / 停止
+│  ├─ lib/phash.js               dHash 查重：建哈希库 / 并查集聚类 / 安全移出
+│  ├─ lib/hash-ps.ps1            批量灰度缩略（System.Drawing 解码，需 UTF-8 BOM）
+│  ├─ lib/create-shortcuts.ps1   批量 .lnk 创建（单次 COM 调用，比逐个快很多）
+│  └─ data/                      配置、清单、视图与索引状态（config.json、manifests、watches.json、watch-state、img-index.json、img-hash.json、ai.json、ai-tags.json、thumbs/）
+├─ scripts/
+│  ├─ flat.mjs                   命令行入口（npm run flat）
+│  └─ Create-FlatShortcuts.ps1   独立 PowerShell 版本
+├─ _test/phash-e2e.mjs           查重端到端测试（node _test/phash-e2e.mjs）
+├─ _test/aitag-e2e.mjs           AI 打标端到端测试（本地 mock，不花钱）（node _test/aitag-e2e.mjs）
+├─ _test/thumbs-e2e.mjs          缩略图端到端测试（node _test/thumbs-e2e.mjs）
+├─ _test/watch-e2e.mjs           常驻同步端到端测试（node _test/watch-e2e.mjs）
+├─ _test/viewer-e2e.mjs          看图器接口测试（node _test/viewer-e2e.mjs）
+└─ demos/galgame-styles/         10 种视觉风格原型（选型时用，与功能无关）
+```
+
+API：`/api/ping` `/api/browse` `/api/scan` `/api/create` `/api/job/:id` `/api/manifests`
+`/api/undo` `/api/clear` `/api/open` `/api/readme` `/api/config` `/api/images` `/api/file`
+`/api/index/stats|build` `/api/query` `/api/meta`
+`/api/hash/stats|build|dupes|remove`
+`/api/thumb` `/api/thumb/stats` `/api/thumb/build`
+`/api/ai/config` `/api/ai/stats` `/api/ai/tag` `/api/ai/stop`
+`/api/watch/list|create|start|stop|sync|purge|delete|log`
+
+---
+
+## 十四、常见问题
+
+**Q：会动我的原图吗？**
+不会。全流程只读原图，不移动、不改名、不删除。撤销删除的也只是链接本身。
+
+**Q：输出目录算出来 5 GB，是不是硬盘要炸？**
+不会。那是所有图的逻辑大小之和；硬链接共享同一份数据块，实际新增占用是 0。
+
+**Q：为什么删了扁平目录里的图，原图还在？**
+因为删除硬链接只是去掉一个名字，另一个名字（原图）还在，数据就还在。反之，删原图，扁平目录里的链接依然能打开。
+
+**Q：同盘为什么还是创建硬链接失败？**
+多半是源在 exFAT/FAT32/网络盘/云同步目录上，或者目标文件系统不支持。换 `.lnk` 模式。
+
+**Q：提示"后端未启动"？**
+运行 `start.bat`，或手动 `node server/index.js`，端口 8787。
+
+**Q：PowerShell 脚本报错 `UnexpectedToken`？**
+Windows PowerShell 5.1 会把无 BOM 的 UTF-8 脚本按 GBK 解析，中文注释会乱码。脚本文件已带 UTF-8 BOM，若你改动过请确保保留 BOM。
+
+**Q：批量生成被中断/卡住？**
+举个例子，886 个硬链接约需几分钟。若被安全软件或沙箱打断，重新跑一次即可（已存在的会跳过，不会重复创建）。

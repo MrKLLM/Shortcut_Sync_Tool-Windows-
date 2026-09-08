@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>风格 07 · 暗黑哥特 × 《沙耶之歌》</title>
+<style>
+  /* ============ 风格07：哥特暗黑，血雾 + 烛火火星粒子（鼠标搅动火星飞散又落定） ============ */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0a0508; color:#c9b8b8; overflow-x:hidden; font-family:"Yu Mincho","Microsoft YaHei UI",serif; }
+  body::before { content:''; position:fixed; inset:0; z-index:-3;
+    background:
+      radial-gradient(closest-side at 50% 120%, rgba(120,10,30,.5), transparent 70%),
+      radial-gradient(closest-side at 10% -10%, rgba(60,5,20,.55), transparent 70%),
+      radial-gradient(closest-side at 95% 15%, rgba(40,3,12,.6), transparent 70%);
+  }
+  /* 血月 */
+  .moon { position:fixed; right:12%; top:9%; width:110px; height:110px; border-radius:50%; z-index:-2;
+    background:radial-gradient(circle at 38% 34%, #e8d8c8, #b89890 55%, #6a3038);
+    box-shadow:0 0 70px 26px rgba(150,30,40,.4); filter:blur(.4px); }
+  canvas#fx { position:fixed; inset:0; z-index:-1; }
+  .wrap { max-width:1020px; margin:0 auto; padding:0 32px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:26px 0; border-bottom:1px solid rgba(160,120,120,.18); }
+  .brand { letter-spacing:8px; font-size:16px; color:#e8d8c8; }
+  nav a { color:#7a6666; text-decoration:none; font-size:13px; margin-left:26px; letter-spacing:2px; transition:.2s; }
+  nav a:hover { color:#c8515e; }
+  .hero { min-height:78vh; display:flex; flex-direction:column; justify-content:center; }
+  .kicker { color:#8a5555; letter-spacing:6px; font-size:12px; margin-bottom:20px; }
+  h1 { font-size:clamp(44px,6.6vw,80px); line-height:1.15; letter-spacing:8px; color:#e8d8c8; font-weight:600;
+    text-shadow:0 0 40px rgba(180,40,60,.35); }
+  h1 span { color:#c8515e; }
+  .sub { color:#9a8686; margin:26px 0 36px; max-width:560px; line-height:2.3; font-size:15px; }
+  .btns { display:flex; gap:16px; }
+  .btn {
+    padding:13px 34px; font-size:14px; letter-spacing:5px; text-decoration:none; cursor:pointer;
+    color:#e8d8c8; background:transparent; border:1px solid #6a4444; transition:.3s; position:relative;
+  }
+  .btn:hover { background:#c8515e; border-color:#c8515e; color:#0a0508; box-shadow:0 0 34px rgba(200,81,94,.4); }
+  .tags { margin-top:44px; display:flex; gap:10px; }
+  .tag { font-size:12px; color:#8a6666; border:1px solid rgba(160,120,120,.3); padding:5px 16px; letter-spacing:3px; }
+  section { padding:70px 0; }
+  h2 { font-size:22px; letter-spacing:8px; margin-bottom:38px; color:#e8d8c8; }
+  h2::after { content:''; display:block; width:40px; height:1px; background:#c8515e; margin-top:14px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:22px; }
+  .card { background:linear-gradient(170deg, rgba(30,16,20,.8), rgba(14,7,10,.9));
+    border:1px solid rgba(160,120,120,.22); padding:32px 28px; transition:.35s; }
+  .card:hover { border-color:rgba(200,81,94,.6); transform:translateY(-6px); box-shadow:0 24px 50px rgba(0,0,0,.6), 0 0 30px rgba(200,81,94,.1); }
+  .glyph { font-size:30px; color:#c8515e; margin-bottom:18px; }
+  .card b { font-size:18px; letter-spacing:4px; color:#e8d8c8; }
+  .card em { display:block; font-style:normal; color:#7a5c5c; font-size:12px; margin:8px 0 14px; letter-spacing:2px; }
+  .card p { font-size:13.5px; color:#9a8686; line-height:2.2; }
+  footer { padding:48px 0 64px; text-align:center; color:#5c4444; font-size:12px; letter-spacing:6px; }
+</style>
+</head>
+<body>
+<div class="moon"></div>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <nav>
+    <div class="brand">沙耶の唄</div>
+    <div><a href="#">物語</a><a href="#">登場人物</a><a href="#">設定</a><a href="#">購入</a></div>
+  </nav>
+  <div class="hero">
+    <div class="kicker"> Nitro+ · 2003 · 虚淵玄 初期代表作</div>
+    <h1>沙耶の唄<br/><span>——孤注一掷的爱，献给畸形的你</span></h1>
+    <p class="sub">一场车祸之后，匂坂郁纪眼中的世界变成了肉块与蠕动的浊流，人类是尖叫的怪物，医生是分食尸体的恶魔。唯一的例外，是那位通体澄澈、静立于疯狂尽头的少女——沙耶。</p>
+    <div class="btns"><a class="btn" href="#">▶ 開幕</a><a class="btn" href="#">閲覧注意</a></div>
+    <div class="tags"><span class="tag">克苏鲁</span><span class="tag">猎奇</span><span class="tag">黑暗爱情</span><span class="tag">短篇</span></div>
+  </div>
+  <section>
+    <h2>疯狂的一侧</h2>
+    <div class="cards">
+      <div class="card"><div class="glyph">✚</div><b>沙耶</b><em>SAYA</em><p>在郁纪崩坏的视野里，唯一"正常"的存在。她寻找着自己的同类，以及一个可以称之为家的星球。</p></div>
+      <div class="card"><div class="glyph">✎</div><b>匂坂郁纪</b><em>SAKAKI FUMINORI</em><p>医学生。事故彻底翻转了他的感官世界——理性尚存，却再也回不到人类的一侧。</p></div>
+      <div class="card"><div class="glyph">☗</div><b>高畠青海</b><em>TAKAHATA OUMI</em><p>青梅竹马。在郁纪眼中她是不可名状的肉块，可她仍旧一次次敲响那扇门。</p></div>
+    </div>
+  </section>
+  <footer>— この愛に、終わりを。 —</footer>
+</div>
+<script>
+/* 烛火火星：火星从底部升起飘散，鼠标搅动时四散飞开，随后重新聚拢成上升流 */
+const cvs = document.getElementById('fx'), ctx = cvs.getContext('2d');
+const mouse = { x:-9e3, y:-9e3 };
+let W, H, parts = [];
+function build(){
+  parts = [];
+  const n = 130;
+  for (let i=0;i<n;i++) parts.push({
+    hx: Math.random()*W, hy: H - Math.random()*H*0.5, // 家在下半屏
+    x: Math.random()*W, y: Math.random()*H,
+    vx:0, vy:0, r: .7+Math.random()*1.8,
+    c: Math.random()<.7 ? '255,120,60' : '200,60,70',
+    tw: Math.random()*7,
+  });
+}
+function resize(){ W=cvs.width=innerWidth; H=cvs.height=innerHeight; build(); }
+addEventListener('resize', resize);
+addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
+resize();
+(function tick(t){
+  t/=1000;
+  ctx.clearRect(0,0,W,H);
+  const R = 140;
+  for (const p of parts){
+    // 自然习性：缓慢上升 + 左右摇曳
+    p.vy -= 0.006;
+    p.vx += Math.sin(t*1.4 + p.tw) * 0.012;
+    const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
+    if (d2 < R*R){ const d=Math.sqrt(d2)||1, f=(R-d)/R*4.5; p.vx+=dx/d*f; p.vy+=dy/d*f; }
+    // 火星没有严格"家"，只在漂出边界后重生 → 聚合感由重生流维持
+    p.vx*=0.96; p.vy*=0.96;
+    p.x+=p.vx; p.y+=p.vy;
+    if (p.y < -12 || p.x<-20 || p.x>W+20){ p.x=Math.random()*W; p.y=H+10; p.vx=0; p.vy=0; }
+    const a = .35+.65*Math.abs(Math.sin(t*2.6+p.tw));
+    ctx.fillStyle = 'rgba('+p.c+','+a+')';
+    ctx.shadowColor = 'rgba('+p.c+',1)'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+  requestAnimationFrame(tick);
+})(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>风格 01 · Astra 深空 × 《planetarian》</title>
+<style>
+  /* ============ 风格01：深空星尘，标题由星尘粒子组成，鼠标划过散开、离开聚合 ============ */
+  :root { --cyan:#7ee7ff; --violet:#a78bfa; --pink:#f9a8d4; --text:#e8ecff; --dim:#8b93b8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    background:#04050e; color:var(--text); overflow-x:hidden;
+    font-family:"Microsoft YaHei UI","Segoe UI",sans-serif;
+  }
+  /* 星云光斑 */
+  body::before {
+    content:''; position:fixed; inset:-20%; z-index:-2;
+    background:
+      radial-gradient(closest-side at 20% 25%, rgba(124,58,237,.36), transparent 70%),
+      radial-gradient(closest-side at 80% 15%, rgba(34,211,238,.22), transparent 70%),
+      radial-gradient(closest-side at 65% 85%, rgba(244,114,182,.16), transparent 70%);
+    filter:blur(28px); animation:drift 40s ease-in-out infinite alternate;
+  }
+  @keyframes drift { to { transform:translate3d(-3%,2%,0) scale(1.08); } }
+  canvas#fx { position:fixed; inset:0; z-index:-1; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 32px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:26px 0; }
+  .brand { font-weight:700; letter-spacing:3px; }
+  .brand i { color:var(--cyan); font-style:normal; }
+  nav a { color:var(--dim); text-decoration:none; font-size:13px; margin-left:26px; transition:.2s; }
+  nav a:hover { color:#fff; text-shadow:0 0 12px var(--cyan); }
+  .hero { min-height:78vh; display:flex; flex-direction:column; justify-content:center; }
+  .kicker { color:var(--cyan); letter-spacing:6px; font-size:13px; margin-bottom:18px; }
+  h1 {
+    font-size:clamp(44px,7vw,84px); line-height:1.08; letter-spacing:2px;
+    background:linear-gradient(100deg,#fff,#a5f3fc 40%,#c4b5fd 70%,#f9a8d4);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub { color:var(--dim); margin:22px 0 34px; max-width:560px; line-height:2; font-size:15px; }
+  .btns { display:flex; gap:14px; }
+  .btn {
+    padding:13px 30px; border-radius:999px; font-size:14px; cursor:pointer;
+    color:#06121f; font-weight:700; border:none; text-decoration:none;
+    background:linear-gradient(120deg,#7ee7ff,#a78bfa);
+    box-shadow:0 8px 30px rgba(126,231,255,.35);
+    transition:.25s;
+  }
+  .btn:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(167,139,250,.5); }
+  .btn.ghost { background:transparent; color:var(--text); border:1px solid rgba(140,170,255,.35); font-weight:400; }
+  .tags { margin-top:46px; display:flex; gap:10px; flex-wrap:wrap; }
+  .tag { font-size:12px; color:var(--dim); border:1px solid rgba(140,170,255,.25); padding:5px 14px; border-radius:999px; }
+  section { padding:70px 0; }
+  h2 { font-size:24px; margin-bottom:34px; letter-spacing:4px; }
+  h2 span { color:var(--cyan); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card {
+    background:rgba(18,23,46,.55); border:1px solid rgba(140,170,255,.16);
+    border-radius:16px; padding:26px; backdrop-filter:blur(14px);
+    transition:.3s;
+  }
+  .card:hover { transform:translateY(-6px); border-color:rgba(126,231,255,.5); box-shadow:0 18px 44px rgba(3,6,20,.6),0 0 24px rgba(126,231,255,.12); }
+  .avatar { width:64px; height:64px; border-radius:50%; margin-bottom:16px; background:linear-gradient(135deg,var(--cyan),var(--violet)); display:grid; place-items:center; font-size:26px; }
+  .card b { font-size:17px; }
+  .card em { display:block; font-style:normal; color:var(--dim); font-size:12px; margin:4px 0 12px; }
+  .card p { font-size:13px; color:var(--dim); line-height:1.9; }
+  footer { padding:40px 0 60px; color:var(--dim-2,#6b7398); font-size:12px; text-align:center; letter-spacing:2px; }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <nav>
+    <div class="brand"><i>✦</i> PLANETARIAN</div>
+    <div><a href="#">剧情</a><a href="#">角色</a><a href="#">音乐</a><a href="#">购买</a></div>
+  </nav>
+  <div class="hero">
+    <div class="kicker">KEY · VISUAL NOVEL · 2004</div>
+    <h1>星之梦<br/>planetarian ～ちいさなほしのゆめ～</h1>
+    <p class="sub">世界终结之后第三十年，废墟都市里，一间破碎的天文馆中，在掠夺者与阴冷的雨声之间，机器人少女梦美依然在等着第 25 位——不，是第 2,499,996 位客人。</p>
+    <div class="btns">
+      <a class="btn" href="#">▶ 立即启程</a>
+      <a class="btn ghost" href="#">观看 PV</a>
+    </div>
+    <div class="tags">
+      <span class="tag">催泪</span><span class="tag">末日</span><span class="tag">科幻</span><span class="tag">短篇 · 4h</span><span class="tag">全年龄</span>
+    </div>
+  </div>
+  <section>
+    <h2>登场<span>角色</span></h2>
+    <div class="cards">
+      <div class="card"><div class="avatar">☂</div><b>ホシノ・ユメミ</b><em>CV：中原麻衣</em><p>天文馆的机器人讲解员。性格温柔，坚信人类都是善良的，梦想有一天向真正的客人讲述星空的故事。</p></div>
+      <div class="card"><div class="avatar">⚔</div><b>くず野郎</b><em>CV：小野大辅</em><p>在废墟中流浪的青年。为寻找物资闯入天文馆，与梦美相遇，冰冷的内心逐渐被融化。</p></div>
+      <div class="card"><div class="avatar">☠</div><b>ジャイアント</b><em>沙漠的巨大存在</em><p>盘踞在城市里的威胁。它的阴影之下，那间小小的天文馆显得格外脆弱。</p></div>
+    </div>
+  </section>
+  <footer>— 鼠标划过星空，看星尘散开又聚合 —</footer>
+</div>
+<script>
+/* ================= 星尘粒子：组成标题区域上方的文字，鼠标散开 → 弹簧聚合 ================= */
+const cvs = document.getElementById('fx'), ctx = cvs.getContext('2d');
+const mouse = { x: -9e3, y: -9e3 };
+let W, H, parts = [], meteors = [];
+
+/** 采样文字像素点，作为每个粒子的"家"位置 */
+function textPoints(text, size) {
+  const off = document.createElement('canvas'), o = off.getContext('2d');
+  off.width = W; off.height = H;
+  o.font = '700 ' + size + 'px "Segoe UI",sans-serif';
+  o.textAlign = 'center'; o.textBaseline = 'middle';
+  o.fillStyle = '#fff';
+  o.fillText(text, W / 2, H * 0.5);
+  const d = o.getImageData(0, 0, W, H).data, pts = [];
+  const gap = Math.max(5, Math.round(size / 14));
+  for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap)
+    if (d[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
+  return pts;
+}
+
+function build() {
+  parts = [];
+  const size = Math.min(150, W / 9);
+  let pts = textPoints('planetarian', size);
+  // 点太多时随机抽样，控制粒子总量
+  const cap = 2200;
+  if (pts.length > cap) { const step = pts.length / cap; pts = pts.filter((_, i) => i % Math.ceil(step) === 0); }
+  for (const [hx, hy] of pts) {
+    parts.push({
+      hx, hy,
+      x: Math.random() * W, y: Math.random() * H,
+      vx: 0, vy: 0,
+      r: 0.8 + Math.random() * 1.4,
+      tw: Math.random() * Math.PI * 2,
+    });
+  }
+}
+
+function resize() { W = cvs.width = innerWidth; H = cvs.height = innerHeight; build(); }
+addEventListener('resize', resize);
+addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+addEventListener('mouseleave', () => { mouse.x = -9e3; mouse.y = -9e3; });
+resize();
+
+(function tick(t) {
+  t /= 1000;
+  ctx.clearRect(0, 0, W, H);
+  const R = 130; // 鼠标斥力半径
+  for (const p of parts) {
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+    if (d2 < R * R) {
+      const d = Math.sqrt(d2) || 1, f = (R - d) / R * 4.2; // 越近推力越大
+      p.vx += dx / d * f; p.vy += dy / d * f;
+    }
+    p.vx += (p.hx - p.x) * 0.018; p.vy += (p.hy - p.y) * 0.018; // 弹簧回归
+    p.vx *= 0.9; p.vy *= 0.9;
+    p.x += p.vx; p.y += p.vy;
+    const tw = 0.55 + 0.45 * Math.sin(t * 1.4 + p.tw); // 呼吸闪烁
+    const hue = 190 + (p.hx / W) * 70; // 青 → 紫
+    ctx.fillStyle = 'hsla(' + hue + ',95%,78%,' + tw + ')';
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+  }
+  // 背景流星
+  if (Math.random() < 0.006 && meteors.length < 2)
+    meteors.push({ x: Math.random() * W, y: -20, vx: 5 + Math.random() * 3, vy: 6 + Math.random() * 3, life: 1 });
+  meteors = meteors.filter(m => {
+    m.x += m.vx; m.y += m.vy; m.life -= 0.004;
+    const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 16, m.y - m.vy * 16);
+    g.addColorStop(0, 'rgba(255,255,255,' + m.life + ')'); g.addColorStop(1, 'transparent');
+    ctx.strokeStyle = g; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 16, m.y - m.vy * 16); ctx.stroke();
+    return m.life > 0 && m.y < H + 40;
+  });
+  requestAnimationFrame(tick);
+})(0);
+</script>
+</body>
+</html>

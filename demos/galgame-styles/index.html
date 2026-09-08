@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>GALGAME 风格实验室 · 10 选 1</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --cyan:#7ee7ff; --violet:#a78bfa; --pink:#f9a8d4; --text:#e8ecff; --dim:#8b93b8; }
+  body {
+    min-height:100%; background:#05060f; color:var(--text);
+    font-family:"Microsoft YaHei UI","Segoe UI",sans-serif; overflow-x:hidden;
+  }
+  body::before { content:''; position:fixed; inset:-20%; z-index:-2;
+    background:
+      radial-gradient(closest-side at 18% 22%, rgba(124,58,237,.3), transparent 70%),
+      radial-gradient(closest-side at 82% 16%, rgba(34,211,238,.18), transparent 70%),
+      radial-gradient(closest-side at 65% 85%, rgba(244,114,182,.14), transparent 70%);
+    filter:blur(30px); animation:drift 40s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform:translate3d(-3%,2%,0) scale(1.06); } }
+  /* 顶部星空（轻量：纯 CSS 星点） */
+  body::after { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.7) 50%, transparent 51%),
+      radial-gradient(1px 1px at 34% 62%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 56% 26%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 44%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 91% 74%, rgba(255,255,255,.65) 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 86%, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1px 1px at 66% 92%, rgba(255,255,255,.5) 50%, transparent 51%);
+  }
+  .wrap { max-width:1240px; margin:0 auto; padding:56px 36px 80px; }
+  header { text-align:center; margin-bottom:52px; }
+  .kicker { color:var(--cyan); letter-spacing:8px; font-size:13px; margin-bottom:18px; }
+  h1 { font-size:clamp(34px,5vw,58px); letter-spacing:2px; line-height:1.15;
+    background:linear-gradient(100deg,#fff,#a5f3fc 38%,#c4b5fd 68%,#f9a8d4);
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header p { color:var(--dim); margin-top:18px; font-size:14px; line-height:1.9; }
+  header p b { color:#cfe6ff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:26px; }
+  .card {
+    position:relative; border-radius:18px; overflow:hidden; cursor:pointer;
+    background:rgba(18,23,46,.6); border:1px solid rgba(140,170,255,.16);
+    transition:.28s;
+  }
+  .card:hover { transform:translateY(-6px); border-color:rgba(126,231,255,.55);
+    box-shadow:0 24px 60px rgba(3,6,20,.65), 0 0 30px rgba(126,231,255,.14); }
+  .shot { position:relative; height:250px; overflow:hidden; background:#0a0d1c; }
+  .shot iframe { width:1300px; height:880px; border:0; transform-origin:0 0; pointer-events:none; }
+  .num {
+    position:absolute; top:12px; left:14px; z-index:3;
+    background:rgba(5,8,20,.75); border:1px solid rgba(140,170,255,.3);
+    color:var(--cyan); font-size:12px; letter-spacing:2px; padding:4px 12px; border-radius:999px;
+    backdrop-filter:blur(6px);
+  }
+  .info { padding:18px 20px 20px; }
+  .info b { font-size:16.5px; }
+  .game { display:inline-block; margin-left:8px; font-size:12px; color:var(--pink); border:1px solid rgba(249,168,212,.35); padding:2px 10px; border-radius:999px; }
+  .info p { margin-top:9px; font-size:12.5px; color:var(--dim); line-height:1.8; }
+  .inter { margin-top:12px; font-size:12px; color:#8de9ff; }
+  .inter::before { content:'🖱 '; }
+  .open-tip { position:absolute; right:14px; top:12px; z-index:3; font-size:11px; color:var(--dim);
+    background:rgba(5,8,20,.75); border:1px solid rgba(140,170,255,.25); padding:4px 10px; border-radius:999px; backdrop-filter:blur(6px); }
+  /* 全屏预览层 */
+  .viewer { position:fixed; inset:0; z-index:100; display:none; background:rgba(3,5,14,.92); backdrop-filter:blur(8px); }
+  .viewer.on { display:flex; flex-direction:column; animation:vin .22s ease; }
+  @keyframes vin { from { opacity:0; } to { opacity:1; } }
+  .vbar { display:flex; justify-content:space-between; align-items:center; padding:12px 20px;
+    border-bottom:1px solid rgba(140,170,255,.16); background:rgba(10,13,28,.8); }
+  .vbar b { font-size:14px; }
+  .vbar .ops { display:flex; gap:10px; }
+  .vbtn { padding:8px 18px; border-radius:999px; border:1px solid rgba(140,170,255,.35);
+    background:transparent; color:var(--text); font-size:13px; cursor:pointer; text-decoration:none; transition:.2s; }
+  .vbtn:hover { border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 16px rgba(126,231,255,.25); }
+  .viewer iframe { flex:1; border:0; width:100%; background:#05060f; }
+  footer { text-align:center; margin-top:60px; color:#5f6a96; font-size:12px; letter-spacing:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">STYLE LABORATORY</div>
+    <h1>GALGAME 风格实验室 · 10 选 1</h1>
+    <p>同一件事的十种长相：每个 demo 都是完整可运行的独立页面，<b>全都有鼠标交互粒子特效</b>（散开 / 聚合 / 拂散 / 涟漪各有不同手感）。<br/>悬停卡片看缩略图，点击进入全屏——把鼠标伸进去搅一搅再决定。</p>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>选好了告诉我编号，我把这套风格移植到扁平化看图工具上</footer>
+</div>
+
+<div class="viewer" id="viewer">
+  <div class="vbar">
+    <b id="vtitle"></b>
+    <div class="ops">
+      <a class="vbtn" id="vnew" href="#" target="_blank">新标签打开</a>
+      <button class="vbtn" onclick="closeViewer()">关闭 ✕</button>
+    </div>
+  </div>
+  <iframe id="vframe"></iframe>
+</div>
+
+<script>
+/** 十个风格的元数据：文件、标题、适配作品、简介、交互说明、缩放比 */
+const STYLES = [
+  { f:'01-astra.html',    name:'01 · Astra 深空星尘', game:'planetarian 星之梦', desc:'深空星云底 + 星尘粒子拼出英文标题，配呼吸闪烁与流星。', inter:'鼠标划过：星尘被推开散开，离开后弹性聚合还原', zoom:0.26 },
+  { f:'02-sky.html',      name:'02 · 黄昏天空',       game:'Summer Pockets',     desc:'新海诚式渐变大天空、落日与云带，暖光斑缓缓上浮。', inter:'鼠标扫过：光斑被搅散，随后慢慢飘回天上', zoom:0.26 },
+  { f:'03-cyber.html',    name:'03 · 赛博朋克霓虹',   game:'STEINS;GATE',        desc:'Glitch 故障标题、扫描线、青粉霓虹，世界线同心环粒子。', inter:'鼠标划过：世界线环散开重构，霓虹随行', zoom:0.26 },
+  { f:'04-sakura.html',   name:'04 · 和风樱吹雪',     game:'樱之诗',              desc:'宣纸留白、竖排文字、朱红圆日，日式 serif 排版。', inter:'鼠标拂过：樱花被风吹散，继续各自飘零', zoom:0.26 },
+  { f:'05-swiss.html',    name:'05 · 瑞士极简',       game:'白色相簿2',           desc:'白底黑字大字号排版，标题由黑色方点粒子组成。', inter:'鼠标划过：标题碎成噪点，离开后精确聚合', zoom:0.26 },
+  { f:'06-y2k.html',      name:'06 · Y2K 复古未来',   game:'Kanon',              desc:'粉紫渐变、跑马灯、亮面大字，心形星屑闪粉阵。', inter:'鼠标划过：星屑四散闪烁，随后闪回心形', zoom:0.26 },
+  { f:'07-gothic.html',   name:'07 · 哥特暗黑',       game:'沙耶之歌',            desc:'血月、衬线字、烛火火星自下而上飘散。', inter:'鼠标搅动：火星飞散，重生流维持聚合感', zoom:0.26 },
+  { f:'08-synthwave.html',name:'08 · 合成波',         game:'EVER17',             desc:'透视网格海、条纹落日、星野与涟漪。', inter:'鼠标移动有光晕跟随，点击海面激起涟漪', zoom:0.26 },
+  { f:'09-terminal.html', name:'09 · 终端 CRT',       game:'CHAOS;HEAD',         desc:'荧光绿终端、打字机命令行、CRT 扫描与暗角。', inter:'鼠标划过：字符雨被打散，落回后重新成列', zoom:0.26 },
+  { f:'10-aurora.html',   name:'10 · 极光玻璃',       game:'ATRI',               desc:'流动极光渐变 + 毛玻璃卡片，清透海系科幻感。', inter:'鼠标靠近：光斑被吸聚成光球，快速划过则甩散', zoom:0.26 },
+];
+
+const grid = document.getElementById('grid');
+STYLES.forEach((s, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML =
+    '<div class="num">STYLE ' + String(i+1).padStart(2,'0') + '</div>' +
+    '<div class="open-tip">点击全屏体验</div>' +
+    '<div class="shot"><iframe src="' + s.f + '" loading="lazy" scrolling="no" tabindex="-1"></iframe></div>' +
+    '<div class="info"><b>' + s.name + '</b><span class="game">' + s.game + '</span>' +
+    '<p>' + s.desc + '</p><div class="inter">' + s.inter + '</div></div>';
+  card.addEventListener('click', () => openViewer(i));
+  grid.appendChild(card);
+  // 按容器实际宽度设置缩放，保证整页塞进缩略框
+  requestAnimationFrame(() => {
+    const shot = card.querySelector('.shot');
+    const k = shot.clientWidth / 1300;
+    card.querySelector('iframe').style.transform = 'scale(' + k + ')';
+    card.querySelector('iframe').style.height = (880 * k) + 'px';
+  });
+});
+
+const viewer = document.getElementById('viewer');
+const vframe = document.getElementById('vframe');
+const vtitle = document.getElementById('vtitle');
+const vnew = document.getElementById('vnew');
+
+/** 打开全屏预览 */
+function openViewer(i) {
+  const s = STYLES[i];
+  vtitle.textContent = s.name + ' × 《' + s.game + '》';
+  vframe.src = s.f;
+  vnew.href = s.f;
+  viewer.classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+/** 关闭全屏预览 */
+function closeViewer() {
+  viewer.classList.remove('on');
+  vframe.src = 'about:blank';
+  document.body.style.overflow = '';
+}
+
+addEventListener('keydown', e => { if (e.key === 'Escape') closeViewer(); });
+viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
+</script>
+</body>
+</html>

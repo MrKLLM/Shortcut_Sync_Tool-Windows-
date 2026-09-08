@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>风格 09 · 终端 × 《CHAOS;HEAD》</title>
+<style>
+  /* ============ 风格09：终端/CRT，打字机 + 字符雨（鼠标把字符打散重组） ============ */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#020805; color:#7dffb0; overflow-x:hidden; font-family:Consolas,"Courier New",monospace; }
+  /* CRT 弧光与扫描线 */
+  body::after { content:''; position:fixed; inset:0; z-index:50; pointer-events:none;
+    background:
+      repeating-linear-gradient(180deg, rgba(0,255,140,.03) 0 2px, transparent 2px 4px),
+      radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(0,0,0,.5) 100%);
+  }
+  canvas#fx { position:fixed; inset:0; z-index:0; opacity:.5; }
+  .wrap { position:relative; z-index:1; max-width:1020px; margin:0 auto; padding:0 30px; }
+  nav { display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px dashed rgba(125,255,176,.3); font-size:13px; }
+  .brand { letter-spacing:2px; }
+  .brand::before { content:'root@shibuya:~$ '; color:#3a8f63; }
+  nav a { color:#4aa877; text-decoration:none; margin-left:22px; }
+  nav a:hover { background:#7dffb0; color:#020805; }
+  .hero { min-height:78vh; padding-top:8vh; }
+  .term {
+    border:1px solid rgba(125,255,176,.35); border-radius:8px; padding:28px 30px;
+    background:rgba(2,14,8,.75); box-shadow:0 0 40px rgba(60,255,150,.08), inset 0 0 60px rgba(0,40,20,.5);
+  }
+  .term-bar { display:flex; gap:8px; margin-bottom:20px; }
+  .term-bar i { width:11px; height:11px; border-radius:50%; background:#3a8f63; display:block; }
+  .term-bar i:first-child { background:#ff5f56; } .term-bar i:nth-child(2) { background:#ffbd2e; }
+  .cmd { color:#3a8f63; font-size:13px; margin-bottom:10px; }
+  .cmd b { color:#7dffb0; font-weight:400; }
+  h1 { font-size:clamp(36px,5.6vw,68px); letter-spacing:3px; margin:14px 0 8px; color:#baffd6;
+    text-shadow:0 0 24px rgba(125,255,176,.5); font-weight:700; }
+  h1 span { color:#ff5f7e; text-shadow:0 0 20px rgba(255,95,126,.7); }
+  .cursor { display:inline-block; width:12px; height:1.1em; background:#7dffb0; vertical-align:-3px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .sub { color:#4aa877; margin:22px 0 30px; max-width:600px; line-height:2.1; font-size:14px; }
+  .sub em { color:#baffd6; font-style:normal; border-bottom:1px dashed #4aa877; }
+  .btns { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn {
+    padding:12px 26px; font-size:13px; text-decoration:none; cursor:pointer;
+    background:transparent; color:#7dffb0; border:1px solid #7dffb0; transition:.15s;
+  }
+  .btn:hover { background:#7dffb0; color:#020805; box-shadow:0 0 30px rgba(125,255,176,.5); }
+  .btn.warn { color:#ff5f7e; border-color:#ff5f7e; }
+  .btn.warn:hover { background:#ff5f7e; color:#020805; box-shadow:0 0 30px rgba(255,95,126,.5); }
+  .tags { margin-top:36px; font-size:12px; color:#3a8f63; }
+  .tags b { color:#baffd6; border:1px solid rgba(125,255,176,.4); padding:3px 12px; margin-right:8px; display:inline-block; margin-bottom:8px; }
+  section { padding:60px 0; }
+  h2 { font-size:16px; letter-spacing:2px; color:#baffd6; margin-bottom:26px; }
+  h2::before { content:'## '; color:#3a8f63; }
+  .log { border-left:2px solid rgba(125,255,176,.35); padding-left:22px; display:flex; flex-direction:column; gap:20px; }
+  .entry b { color:#baffd6; font-size:15px; }
+  .entry .id { color:#ff5f7e; font-size:12px; margin-right:10px; }
+  .entry p { color:#4aa877; font-size:13px; line-height:2; margin-top:6px; max-width:640px; }
+  footer { padding:40px 0 60px; color:#3a8f63; font-size:12px; }
+  footer::before { content:'[process exited with code 0]'; }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <nav>
+    <div class="brand">./chaos_head --delusion=ON</div>
+    <div><a href="#">[f]</a><a href="#">[nf]</a><a href="#">[diagnosis]</a><a href="#">[exit]</a></div>
+  </nav>
+  <div class="hero">
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+      <div class="cmd">&gt; ./execute --title <b>"CHAOS;HEAD"</b> --year 2008 --author "Nitro+ × 5pb"</div>
+      <h1>CHAOS;HEAD<span>_</span><span class="cursor"></span></h1>
+      <p class="sub">&gt; 東京・渋谷。 Player 是一名把自己关在拖船集装箱里的<strong style="color:#baffd6">重度妄想症少年·西条拓巳</strong>。以"New Gen"猎奇事件为序章，妄想与现实、<em>膨胀的执念</em>与真实的杀意，同时开始运行——你看到的，究竟是谁的现实？</p>
+      <div class="btns">
+        <a class="btn" href="#">▶ ./run --reality</a>
+        <a class="btn warn" href="#">./delusion --level=MAX</a>
+      </div>
+      <div class="tags"><b>妄想</b><b>猎奇</b><b>悬疑</b><b>SCI-ADV 前作</b><b>15+</b></div>
+    </div>
+  </div>
+  <section>
+    <h2>process list — 拓巳的周围</h2>
+    <div class="log">
+      <div class="entry"><span class="id">PID 1</span><b>咲畑梨深</b><p>CV：吉田真弓 / 每天用脚"踢醒"主人公的毒舌同级生。手枪与吻，是她表达关心的方式。</p></div>
+      <div class="entry"><span class="id">PID 2</span><b>星来オルジェタ</b><p>CV：榊原ゆい / 网络偶像歌手。她的歌在拓巳的妄想里反复播放，也可能是某种暗号。</p></div>
+      <div class="entry"><span class="id">PID 3</span><b>"New Gen" 事件簿</b><p>会笑的自杀现场、无人生还的预制屋、被挖空的石膏像……每一起猎奇事件，都像在拓巳的妄想里提前预演过。</p></div>
+    </div>
+  </section>
+  <footer></footer>
+</div>
+<script>
+/* 字符雨粒子：绿色字符组成雨幕，鼠标经过把字符打散飞开、随后在下方重组继续下落 */
+const cvs = document.getElementById('fx'), ctx = cvs.getContext('2d');
+const CHARS = '01アイウエオカキク▚▞▙▚ портал ∞ΔΣ'.split('');
+const mouse = { x:-9e3, y:-9e3 };
+let W, H, parts = [];
+function build(){
+  parts = [];
+  const n = Math.min(220, W/7|0);
+  for (let i=0;i<n;i++) parts.push({
+    hx: (i/n)*W, hy: Math.random()*H,
+    x: Math.random()*W, y: Math.random()*H,
+    vx:0, vy:0, ch: CHARS[(Math.random()*CHARS.length)|0],
+    sp: .4+Math.random()*1.4,
+    c: Math.random()<.85 ? '125,255,176' : '255,95,126',
+  });
+}
+function resize(){ W=cvs.width=innerWidth; H=cvs.height=innerHeight; build(); }
+addEventListener('resize', resize);
+addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
+resize();
+(function tick(){
+  ctx.clearRect(0,0,W,H);
+  ctx.font = '13px Consolas,monospace';
+  const R = 100;
+  for (const p of parts){
+    const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
+    if (d2 < R*R){ const d=Math.sqrt(d2)||1, f=(R-d)/R*5; p.vx+=dx/d*f; p.vy+=dy/d*f; }
+    p.vy += p.sp*0.06;                       // 自然下落
+    p.vx += (p.hx-p.x)*0.015;                // 水平回列（聚合）
+    p.vx*=0.93; p.vy*=0.93;
+    p.x+=p.vx; p.y+=p.vy;
+    if (p.y > H+16){ p.y=-16; p.vy=0; p.ch=CHARS[(Math.random()*CHARS.length)|0]; }
+    ctx.fillStyle = 'rgba('+p.c+',.8)';
+    ctx.fillText(p.ch, p.x, p.y);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

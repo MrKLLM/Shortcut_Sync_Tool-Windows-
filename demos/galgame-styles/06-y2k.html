@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>风格 06 · Y2K 复古未来 × 《Kanon》</title>
+<style>
+  /* ============ 风格06：Y2K 复古未来， chrome 大字 + 星星闪粉 + 粉紫渐变（鼠标星屑散开聚合） ============ */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:linear-gradient(160deg,#c7b8ff 0%,#e3b6f7 30%,#f7c1d9 55%,#b8e5ff 100%);
+    color:#3a2a55; overflow-x:hidden; min-height:100%;
+    font-family:"Comic Sans MS","Microsoft YaHei UI",sans-serif;
+  }
+  canvas#fx { position:fixed; inset:0; z-index:0; pointer-events:none; }
+  /* 跑马灯 */
+  .marquee { background:#2d1b4e; color:#ffe9ff; overflow:hidden; white-space:nowrap; font-size:12px; letter-spacing:3px; padding:7px 0; position:relative; z-index:3; }
+  .marquee span { display:inline-block; padding-left:100%; animation:mq 18s linear infinite; }
+  @keyframes mq { to { transform:translateX(-100%); } }
+  .wrap { position:relative; z-index:2; max-width:1060px; margin:0 auto; padding:0 32px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:26px 0; }
+  .brand { font-weight:900; letter-spacing:1px; font-size:20px; color:#fff;
+    text-shadow:2px 2px 0 #a462d8, 4px 4px 0 rgba(90,40,140,.35); font-style:italic; }
+  nav a { color:#5d3f8f; text-decoration:none; font-size:13px; font-weight:700; margin-left:24px; }
+  nav a:hover { color:#ff5fa8; }
+  .hero { min-height:74vh; display:flex; flex-direction:column; justify-content:center; }
+  .badge { display:inline-block; width:fit-content; background:#fff; color:#a428c8; font-weight:900;
+    padding:6px 18px; border-radius:999px; font-size:12px; letter-spacing:2px; border:2px dashed #d98ef5; margin-bottom:20px; }
+  h1 {
+    font-size:clamp(54px,9vw,120px); font-weight:900; font-style:italic; letter-spacing:2px; line-height:1;
+    background:linear-gradient(180deg,#fff 8%,#d9b0ff 38%,#8f5ce0 52%,#fff 60%,#ffb1d8 78%,#ff6fae 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(3px 4px 0 rgba(96,44,150,.4)) drop-shadow(0 0 26px rgba(255,140,220,.55));
+  }
+  .sub { color:#4d3876; margin:24px 0 34px; max-width:560px; line-height:2; font-size:15px; font-weight:700;
+    background:rgba(255,255,255,.55); padding:18px 22px; border-radius:18px; backdrop-filter:blur(4px);
+    border:2px solid rgba(255,255,255,.9); box-shadow:6px 6px 0 rgba(164,98,216,.35); }
+  .btns { display:flex; gap:16px; }
+  .btn {
+    padding:14px 34px; border-radius:999px; font-size:14px; cursor:pointer; text-decoration:none;
+    font-weight:900; letter-spacing:1px; color:#fff; border:none;
+    background:linear-gradient(120deg,#ff6fae,#a45cf0);
+    box-shadow:0 6px 0 #7d3fb5, 0 14px 30px rgba(140,70,200,.4); transition:.15s;
+  }
+  .btn:hover { transform:translateY(-3px); box-shadow:0 9px 0 #7d3fb5, 0 18px 36px rgba(140,70,200,.5); }
+  .btn:active { transform:translateY(2px); box-shadow:0 3px 0 #7d3fb5; }
+  .btn.ghost { background:#fff; color:#a428c8; box-shadow:0 6px 0 #d8c3f2, 0 14px 30px rgba(140,70,200,.25); }
+  .tags { margin-top:42px; display:flex; gap:10px; flex-wrap:wrap; }
+  .tag { font-size:12px; font-weight:900; color:#fff; background:linear-gradient(120deg,#7db9ff,#d78ef5); padding:6px 16px; border-radius:999px; box-shadow:2px 2px 0 rgba(80,40,140,.3); }
+  section { padding:64px 0; }
+  h2 { font-size:26px; font-weight:900; font-style:italic; margin-bottom:34px; color:#fff; text-shadow:2px 3px 0 #a462d8; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+  .card {
+    background:rgba(255,255,255,.75); border:3px solid #fff; border-radius:22px;
+    padding:28px; transition:.2s; box-shadow:8px 8px 0 rgba(164,98,216,.3);
+  }
+  .card:hover { transform:translate(-3px,-5px) rotate(-1deg); box-shadow:14px 16px 0 rgba(164,98,216,.35); }
+  .avatar { width:66px; height:66px; border-radius:18px; margin-bottom:16px; display:grid; place-items:center; font-size:28px; background:linear-gradient(135deg,#ffd1ec,#c9b6ff); border:2px solid #fff; }
+  .card b { font-size:17px; color:#5d3f8f; }
+  .card em { display:block; font-style:normal; color:#a58cc8; font-size:12px; margin:4px 0 12px; font-weight:700; }
+  .card p { font-size:13px; color:#6b568f; line-height:1.95; font-weight:600; }
+  footer { padding:46px 0 60px; text-align:center; color:#7d63ab; font-size:12px; font-weight:900; letter-spacing:2px; }
+</style>
+</head>
+<body>
+<div class="marquee"><span>★ KANON · 1999 · KEY FIRST WORK ★ この街で、奇跡と呼ばれる季節がふたたび ★ SNOW × MEMORY ★ 冬の天使、舞い降りる ★</span></div>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <nav>
+    <div class="brand">KANON</div>
+    <div><a href="#">STORY</a><a href="#">GIRLS</a><a href="#">MUSIC</a><a href="#">GOODS</a></div>
+  </nav>
+  <div class="hero">
+    <div class="badge">✧ KEY 1st TITLE ✧</div>
+    <h1>KANON</h1>
+    <p class="sub">因为"讨厌这座冬天的小城"而离开的少年，七年后重新归来。失忆的他，在积雪的坡道、一条围巾和五位少女的微笑之间，一点点捡回被遗忘的奇迹——这是一个关于"思念能够抵达何处"的故事。</p>
+    <div class="btns"><a class="btn" href="#">▶ この街の思い出</a><a class="btn ghost" href="#">作品官网</a></div>
+    <div class="tags"><span class="tag">冬</span><span class="tag">奇迹</span><span class="tag">催泪</span><span class="tag">全年龄</span></div>
+  </div>
+  <section>
+    <h2>冬の少女たち</h2>
+    <div class="cards">
+      <div class="card"><div class="avatar">🐸</div><b>月宮あゆ</b><em>CV：堀江由衣</em><p>"うぐぅ——！"背着翅膀书包、一路撞向便利店买鲷鱼烧的元气少女。七年前的那场雪，是她仍在等待的理由。</p></div>
+      <div class="card"><div class="avatar">🐮</div><b>水瀬名雪</b><em>CV：国府田麻理子</em><p>赖床与草莓圣代是每日功课的表妹。看似永远松弛，却是把最重要的话藏在最后才说的人。</p></div>
+      <div class="card"><div class="avatar">🌀</div><b>川澄舞</b><em>CV：饭冢雅弓</em><p>深夜校舍里挥剑的沉默少女。"……あぅ"。她与"传说"战斗的理由，比谁都要温柔。</p></div>
+    </div>
+  </section>
+  <footer>✧ SNOW MEMORIES NEVER MELT ✧</footer>
+</div>
+<script>
+/* Y2K 星屑：闪粉星星组成心形光阵，鼠标经过时星屑四散、离开后闪回原位 */
+const cvs = document.getElementById('fx'), ctx = cvs.getContext('2d');
+const mouse = { x:-9e3, y:-9e3 };
+let W, H, parts = [];
+function heartPoints(){
+  const pts = [];
+  for (let i = 0; i < 1500; i++){
+    // 心形参数方程
+    const t = Math.random()*Math.PI*2;
+    const r = Math.random();
+    const x = 16*Math.pow(Math.sin(t),3);
+    const y = -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+    pts.push([W*0.5 + x*r*22, H*0.36 + y*r*22]);
+  }
+  return pts;
+}
+function build(){
+  parts = [];
+  for (const [hx,hy] of heartPoints()) parts.push({
+    hx, hy, x: Math.random()*W, y: Math.random()*H, vx:0, vy:0,
+    s: 2+Math.random()*3.2, rot: Math.random()*7, vr: (Math.random()-.5)*.1,
+    c: ['#fff','#ffd6f0','#d6c7ff','#bfe5ff'][(Math.random()*4)|0],
+    tw: Math.random()*7,
+  });
+}
+function resize(){ W = cvs.width = innerWidth; H = cvs.height = innerHeight; build(); }
+addEventListener('resize', resize);
+addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
+resize();
+function drawStar(x,y,s,rot,c,a){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+  ctx.globalAlpha = a; ctx.fillStyle = c;
+  ctx.beginPath();
+  for (let i=0;i<5;i++){
+    ctx.lineTo(0,-s);
+    ctx.rotate(Math.PI/5); ctx.lineTo(0,-s*.45);
+    ctx.rotate(Math.PI/5);
+  }
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+(function tick(t){
+  t/=1000;
+  ctx.clearRect(0,0,W,H);
+  const R = 130;
+  for (const p of parts){
+    const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
+    if (d2 < R*R){ const d=Math.sqrt(d2)||1, f=(R-d)/R*5; p.vx+=dx/d*f; p.vy+=dy/d*f; }
+    p.vx += (p.hx-p.x)*0.022; p.vy += (p.hy-p.y)*0.022;
+    p.vx*=0.9; p.vy*=0.9; p.rot+=p.vr;
+    p.x+=p.vx; p.y+=p.vy;
+    const a = .35+.65*Math.abs(Math.sin(t*2.2+p.tw));
+    drawStar(p.x,p.y,p.s,p.rot,p.c,a);
+  }
+  requestAnimationFrame(tick);
+})(0);
+</script>
+</body>
+</html>
